@@ -1,0 +1,539 @@
+no,source,part,units,kind,zone,x1,y1,x2,y2,ft,integrated_as
+1,Wall-Studio-44,1,Studio-44,Boundary,North,-379.75,261.125,-239.375,261.125,140.375,Exterior shell
+2,Wall-Studio-44,2,Studio-44 / Service-444,Partition,Shared,-239.375,261.125,-239.375,243.875,17.25,Plan mesh
+3,Wall-Studio-44,3,Studio-44 / Back-444,Partition,Shared,-239.375,243.875,-239.375,222.25,21.625,Plan mesh
+4,Wall-Studio-44,4,Studio-44,Partition,Service,-246.375,222.25,-239.375,222.25,7.0,Plan mesh
+5,Wall-Studio-44,5,Studio-44,Partition,Service,-246.375,222.25,-246.375,205.75,16.5,Plan mesh
+6,Wall-Studio-44,6,Studio-44,Partition,Service,-266.125,205.75,-246.375,205.75,19.75,Plan mesh
+7,Wall-Studio-44,7,Studio-44,Partition,Service,-266.125,205.75,-266.125,120.0,85.75,Plan mesh
+8,Wall-Studio-44,8,Studio-44,Partition,Service,-362.875,120.0,-266.125,120.0,96.75,Plan mesh
+9,Wall-Studio-44,9,Studio-44,Partition,Service,-362.875,152.75,-362.875,120.0,32.75,Plan mesh
+10,Wall-Studio-44,10,Studio-44,Partition,Service,-368.875,152.75,-362.875,152.75,6.0,Plan mesh
+11,Wall-Studio-44,11,Studio-44,Partition,Service,-368.875,154.375,-368.875,152.75,1.625,Plan mesh
+12,Wall-Studio-44,12,Studio-44,Partition,Service,-379.75,154.375,-368.875,154.375,10.875,Plan mesh
+13,Wall-Studio-44,13,Studio-44,Boundary,North,-379.75,261.125,-379.75,180.375,80.75,Plan mesh
+14,Wall-Studio-44,14,Studio-44,Partition,Service,-379.75,180.375,-379.75,154.375,26.0,Plan mesh
+15,Wall-Service-444,1,Service-444,Boundary,North,-239.375,261.125,-192.75,261.125,46.625,Exterior shell
+16,Wall-Service-444,2,Service-444 / Back-444,Partition,Shared,-192.75,261.125,-192.75,243.875,17.25,Plan mesh
+17,Wall-Service-444,3,Service-444 / Back-444,Partition,Shared,-239.375,243.875,-192.75,243.875,46.625,Plan mesh
+18,Wall-Back-444,1,Back-444,Boundary,North,-192.75,261.125,-160.0,261.125,32.75,Exterior shell
+19,Wall-Back-444,2,Back-444,Partition,Service,-160.0,261.125,-160.0,260.375,0.75,Plan mesh
+20,Wall-Back-444,3,Back-444 / Piccadilly,Partition,Shared,-160.0,260.375,-160.0,200.25,60.125,Plan mesh
+21,Wall-Back-444,4,Back-444 / 436,Partition,Shared,-239.375,200.25,-193.125,200.25,46.25,Plan mesh
+22,Wall-Back-444,5,Back-444 / Rear-436,Partition,Shared,-193.125,200.25,-170.75,200.25,22.375,Plan mesh
+23,Wall-Back-444,6,Back-444 / Utility-436,Partition,Shared,-170.75,200.25,-164.25,200.25,6.5,Plan mesh
+24,Wall-Back-444,7,Back-444,Partition,Service,-164.25,200.25,-160.0,200.25,4.25,Plan mesh
+25,Wall-Back-444,8,Back-444,Partition,Service,-239.375,222.25,-239.375,200.25,22.0,Plan mesh
+26,Wall-456,1,456,Partition,Service,-383.625,49.75,-379.5,49.75,4.125,Plan mesh
+27,Wall-456,2,456,Partition,Service,-379.5,146.5,-379.5,49.75,96.75,Plan mesh
+28,Wall-456,3,456,Partition,Service,-379.5,146.5,-368.625,146.5,10.875,Plan mesh
+29,Wall-456,4,456,Partition,Service,-368.625,146.5,-368.625,113.875,32.625,Plan mesh
+30,Wall-456,5,456 / 454,Partition,Shared,-368.625,113.875,-368.625,27.125,86.75,Plan mesh
+31,Wall-456,6,456,Front,West,-383.625,27.125,-368.625,27.125,15.0,Plan mesh
+32,Wall-456,7,456,Return,West,-383.625,49.75,-383.625,27.125,22.625,Plan mesh
+33,Wall-454,1,454,Partition,Service,-368.625,113.875,-349.625,113.875,19.0,Plan mesh
+34,Wall-454,2,454 / 448,Partition,Shared,-349.625,113.875,-349.625,27.125,86.75,Plan mesh
+35,Wall-454,3,454,Front,West,-368.625,27.125,-349.625,27.125,19.0,Plan mesh
+36,Wall-448,1,448,Partition,Service,-349.625,113.875,-300.5,113.875,49.125,Plan mesh
+37,Wall-448,2,448 / 446,Partition,Shared,-300.5,113.875,-300.5,15.25,98.625,Plan mesh
+38,Wall-448,3,448,Front,West,-349.625,15.25,-300.5,15.25,49.125,Plan mesh
+39,Wall-448,4,448,Return,West,-349.625,27.125,-349.625,15.25,11.875,Plan mesh
+40,Wall-446,1,446,Partition,Service,-300.5,113.875,-260.0,113.875,40.5,Plan mesh
+41,Wall-446,2,446 / 436,Partition,Shared,-260.0,113.875,-260.0,72.625,41.25,Plan mesh
+42,Wall-446,3,446 / 442,Partition,Shared,-260.0,72.625,-260.0,15.25,57.375,Plan mesh
+43,Wall-446,4,446,Front,West,-300.5,15.25,-260.0,15.25,40.5,Plan mesh
+44,Wall-442,1,442 / 436,Partition,Shared,-260.0,72.625,-239.75,72.625,20.25,Plan mesh
+45,Wall-442,2,442 / 436,Partition,Shared,-239.75,72.625,-239.75,15.25,57.375,Plan mesh
+46,Wall-442,3,442,Front,West,-260.0,15.25,-239.75,15.25,20.25,Plan mesh
+47,Wall-436,1,436,Partition,Service,-260.0,200.25,-239.375,200.25,20.625,Plan mesh
+48,Wall-436,2,436 / Rear-436,Partition,Shared,-193.125,200.25,-193.125,187.375,12.875,Plan mesh
+49,Wall-436,3,436 / Rear-436,Partition,Shared,-193.125,187.375,-189.375,187.375,3.75,Plan mesh
+50,Wall-436,4,436 / Rear-434,Partition,Shared,-189.375,187.375,-189.375,145.78999,41.58501,Plan mesh
+51,Wall-436,5,436 / 434,Partition,Shared,-189.375,145.78999,-189.375,45.0,100.78999,Plan mesh
+52,Wall-436,6,436,Return,West,-189.375,45.0,-189.375,15.25,29.75,Plan mesh
+53,Wall-436,7,436,Front,West,-239.75,15.25,-189.375,15.25,50.375,Plan mesh
+54,Wall-436,8,436,Partition,Service,-260.0,200.25,-260.0,113.875,86.375,Plan mesh
+55,Wall-Rear-436,1,Rear-436 / Utility-436,Partition,Shared,-170.75,200.25,-170.75,187.375,12.875,Plan mesh
+56,Wall-Rear-436,2,Rear-436 / Rear-434,Partition,Shared,-189.375,187.375,-170.75,187.375,18.625,Plan mesh
+57,Wall-Utility-436,1,Utility-436,Partition,Service,-164.25,200.25,-164.25,187.375,12.875,Plan mesh
+58,Wall-Utility-436,2,Utility-436 / Rear-434,Partition,Shared,-170.75,187.375,-165.75,187.375,5.0,Plan mesh
+59,Wall-Utility-436,3,Utility-436,Partition,Service,-165.75,187.375,-164.25,187.375,1.5,Plan mesh
+60,Wall-Rear-434,1,Rear-434,Partition,Service,-165.75,187.375,-165.75,155.25,32.125,Plan mesh
+61,Wall-Rear-434,2,Rear-434,Partition,Service,-165.75,155.25,-159.5,155.25,6.25,Plan mesh
+62,Wall-Rear-434,3,Rear-434 / 432,Partition,Shared,-159.5,155.25,-159.5,145.78999,9.46001,Plan mesh
+63,Wall-Rear-434,4,Rear-434 / 434,Partition,Shared,-189.375,145.78999,-159.5,145.78999,29.875,Plan mesh
+64,Wall-434,1,434 / 432,Partition,Shared,-159.5,145.78999,-159.5,45.0,100.78999,Plan mesh
+65,Wall-434,2,434,Front,West,-189.375,45.0,-159.5,45.0,29.875,Center court
+66,Wall-432,1,432,Partition,Service,-159.5,155.25,-135.0,155.25,24.5,Plan mesh
+67,Wall-432,2,432 / 428,Partition,Shared,-135.0,155.25,-135.0,45.0,110.25,Plan mesh
+68,Wall-432,3,432,Front,West,-159.5,45.0,-135.0,45.0,24.5,Center court
+69,Wall-428,1,428,Partition,Service,-135.0,155.25,-97.375,155.25,37.625,Plan mesh
+70,Wall-428,2,428 / 426,Partition,Shared,-97.375,155.25,-97.375,45.0,110.25,Plan mesh
+71,Wall-428,3,428,Front,West,-135.0,45.0,-97.375,45.0,37.625,Center court
+72,Wall-426,1,426,Partition,Service,-97.375,155.25,-83.375,155.25,14.0,Plan mesh
+73,Wall-426,2,426,Partition,Service,-83.375,155.25,-83.375,133.875,21.375,Plan mesh
+74,Wall-426,3,426 / 422,Partition,Shared,-83.375,133.875,-83.375,114.375,19.5,Plan mesh
+75,Wall-426,4,426 / 422,Partition,Shared,-83.375,114.375,-79.875,114.375,3.5,Plan mesh
+76,Wall-426,5,426 / 422,Partition,Shared,-79.875,114.375,-79.875,45.0,69.375,Plan mesh
+77,Wall-426,6,426,Front,West,-97.375,45.0,-79.875,45.0,17.5,Center court
+78,Wall-422,1,422,Partition,Service,-83.375,133.875,-45.125,133.875,38.25,Plan mesh
+79,Wall-422,2,422,Partition,Service,-45.125,133.875,-45.125,114.0,19.875,Plan mesh
+80,Wall-422,3,422,Partition,Service,-45.125,114.0,-39.5,114.0,5.625,Plan mesh
+81,Wall-422,4,422 / 414,Partition,Shared,-39.5,114.0,-39.5,99.75,14.25,Plan mesh
+82,Wall-422,5,422 / 420,Partition,Shared,-39.5,99.75,-39.5,47.375,52.375,Plan mesh
+83,Wall-422,6,422,Return,West,-39.5,47.375,-39.5,45.0,2.375,Plan mesh
+84,Wall-422,7,422,Front,West,-79.875,45.0,-39.5,45.0,40.375,Center court
+85,Wall-420,1,420 / 414,Partition,Shared,-39.5,99.75,-24.125,99.75,15.375,Plan mesh
+86,Wall-420,2,420 / 418,Partition,Shared,-24.125,99.75,-24.125,54.25,45.5,Plan mesh
+87,Wall-420,3,420,Front,Food,-39.5,47.375,-31.125,47.375,8.375,Food court
+88,Wall-420,4,420,Front,Food,-31.125,47.375,-24.125,54.25,9.8115,Food court
+89,Wall-418,1,418 / 414,Partition,Shared,-24.125,99.75,-19.375,99.75,4.75,Plan mesh
+90,Wall-418,2,418,Front,Food,-19.375,99.75,-9.375,99.75,10.0,Food court
+91,Wall-418,3,418,Front,Food,-9.375,99.75,-9.375,54.25,45.5,Food court
+92,Wall-418,4,418,Front,Food,-24.125,54.25,-9.375,54.25,14.75,Food court
+93,Wall-414,1,414 / 412,Partition,Shared,-39.5,119.125,-19.375,119.125,20.125,Plan mesh
+94,Wall-414,2,414,Front,Food,-19.375,119.125,-19.375,99.75,19.375,Food court
+95,Wall-414,3,414,Partition,Service,-39.5,119.125,-39.5,114.0,5.125,Plan mesh
+96,Wall-412,1,412 / 408,Partition,Shared,-39.5,139.5,-19.375,139.5,20.125,Plan mesh
+97,Wall-412,2,412,Front,Food,-19.375,139.5,-19.375,119.125,20.375,Food court
+98,Wall-412,3,412,Partition,Service,-39.5,139.5,-39.5,119.125,20.375,Plan mesh
+99,Wall-408,1,408 / 406,Partition,Shared,-79.625,173.75,-59.0,173.75,20.625,Plan mesh
+100,Wall-408,2,408 / 402,Partition,Shared,-59.0,173.75,-59.0,159.5,14.25,Plan mesh
+101,Wall-408,3,408 / 402,Partition,Shared,-59.0,159.5,-9.875,159.5,49.125,Plan mesh
+102,Wall-408,4,408,Front,Food,-9.875,159.5,-9.875,139.5,20.0,Food court
+103,Wall-408,5,408,Partition,Service,-79.625,139.5,-39.5,139.5,40.125,Plan mesh
+104,Wall-408,6,408,Front,Food,-19.375,139.5,-9.875,139.5,9.5,Food court
+105,Wall-408,7,408 / 406,Partition,Shared,-79.625,173.75,-79.625,159.25,14.5,Plan mesh
+106,Wall-408,8,408,Partition,Service,-79.625,159.25,-79.625,139.5,19.75,Plan mesh
+107,Wall-402,1,402 / 406,Partition,Shared,-59.0,173.75,-9.875,173.75,49.125,Plan mesh
+108,Wall-402,2,402,Front,Food,-9.875,173.75,-9.875,159.5,14.25,Food court
+109,Wall-406,1,406 / Piccadilly,Partition,Shared,-112.5,199.75,-9.875,199.75,102.625,Plan mesh
+110,Wall-406,2,406,Front,Food,-9.875,199.75,-9.875,173.75,26.0,Food court
+111,Wall-406,3,406,Front,Food,-112.5,159.25,-79.625,159.25,32.875,Food court
+112,Wall-406,4,406 / Piccadilly,Partition,Shared,-112.5,199.75,-112.5,159.25,40.5,Plan mesh
+113,Wall-Piccadilly,1,Piccadilly,Boundary,North,-160.0,260.375,-39.25,260.375,120.75,Exterior shell
+114,Wall-Piccadilly,2,Piccadilly,Partition,Service,-39.25,260.375,-39.25,239.75,20.625,Plan mesh
+115,Wall-Piccadilly,3,Piccadilly,Partition,Service,-39.25,239.75,-9.875,239.75,29.375,Plan mesh
+116,Wall-Piccadilly,4,Piccadilly,Front,North,-9.875,239.75,-9.875,199.75,40.0,Food court
+117,Wall-Piccadilly,5,Piccadilly,Partition,Service,-160.0,159.25,-112.5,159.25,47.5,Plan mesh
+118,Wall-Piccadilly,6,Piccadilly,Partition,Service,-160.0,200.25,-160.0,159.25,41.0,Plan mesh
+119,Wall-Entry-A,1,,Return,A,-9.875,239.75,-8.0,239.75,1.875,Entrance A
+120,Wall-Entry-A,2,,Return,A,-8.0,239.75,-8.0,236.375,3.375,Entrance A
+121,Wall-Entry-A,3,,Return,A,-8.0,236.375,-5.25,236.375,2.75,Entrance A
+122,Wall-Entry-A,4,,Return,A,-5.25,236.375,-5.25,233.625,2.75,Entrance A
+123,Wall-Entry-A,5,,Opening,A,-5.25,233.625,6.25,233.625,11.5,Reference only
+124,Wall-Entry-A,6,,Return,A,6.25,237.625,6.25,233.625,4.0,Entrance A
+125,Wall-Entry-A,7,,Return,A,6.25,237.625,10.25,237.625,4.0,Entrance A
+126,Wall-Entry-A,8,,Return,A,10.25,240.0,10.25,237.625,2.375,Entrance A
+127,Wall-Entry-A,9,,Boundary,North,10.25,240.0,40.125,240.0,29.875,Exterior shell
+128,Wall-Entry-A,10,,Boundary,North,40.125,260.75,40.125,240.0,20.75,Plan mesh
+129,Wall-Entry-A,11,,Boundary,North,40.125,260.75,121.5,260.75,81.375,Exterior shell
+130,Wall-Entry-A,12,,Boundary,North,121.5,260.75,121.5,245.625,15.125,Plan mesh
+131,Wall-Entry-A,13,274,Partition,Service,114.125,245.625,121.5,245.625,7.375,Plan mesh
+132,Wall-Entry-A,14,274,Partition,Service,114.125,252.375,114.125,245.625,6.75,Plan mesh
+133,Wall-Entry-A,15,274,Partition,Service,80.75,252.375,114.125,252.375,33.375,Plan mesh
+134,Wall-Entry-A,16,274,Partition,Service,80.75,252.375,80.75,219.625,32.75,Plan mesh
+135,Wall-Entry-A,17,274,Partition,Service,10.25,219.625,80.75,219.625,70.5,Plan mesh
+136,Wall-Entry-A,18,,Partition,Service,10.25,237.625,10.25,219.625,18.0,Plan mesh
+137,Wall-274,1,274,Partition,Service,121.5,245.625,121.5,213.625,32.0,Plan mesh
+138,Wall-274,2,274 / Storage,Partition,Shared,94.75,213.625,121.5,213.625,26.75,Plan mesh
+139,Wall-274,3,274 / Storage,Partition,Shared,94.75,213.625,94.75,194.25,19.375,Plan mesh
+140,Wall-274,4,274 / Restrooms,Partition,Shared,94.75,194.25,94.75,182.875,11.375,Plan mesh
+141,Wall-274,5,274 / Restrooms,Partition,Shared,94.75,182.875,94.75,178.125,4.75,Plan mesh
+142,Wall-274,6,274,Partition,Service,10.25,178.125,94.75,178.125,84.5,Plan mesh
+143,Wall-274,7,274,Front,North,10.25,219.625,10.25,178.125,41.5,Food court
+144,Wall-Storage,1,Storage,Partition,Service,121.5,213.625,121.5,201.75,11.875,Plan mesh
+145,Wall-Storage,2,Storage,Partition,Service,121.5,201.75,121.5,194.25,7.5,Plan mesh
+146,Wall-Storage,3,Storage / Restrooms,Partition,Shared,94.75,194.25,104.625,194.25,9.875,Plan mesh
+147,Wall-Storage,4,Storage / Restrooms,Partition,Shared,104.625,194.25,108.5,194.25,3.875,Plan mesh
+148,Wall-Storage,5,Storage / Restrooms,Partition,Shared,108.5,194.25,121.5,194.25,13.0,Plan mesh
+149,Wall-Restrooms,1,Restrooms,Partition,Service,121.5,194.25,121.5,182.875,11.375,Plan mesh
+150,Wall-Restrooms,2,Restrooms,Partition,Service,121.5,182.875,121.5,178.125,4.75,Plan mesh
+151,Wall-Restrooms,3,Restrooms,Partition,Service,94.75,178.125,99.75,178.125,5.0,Plan mesh
+152,Wall-Restrooms,4,Restrooms,Front,Restrooms,99.75,178.125,113.5,178.125,13.75,Plan mesh
+153,Wall-Restrooms,5,Restrooms,Partition,Service,113.5,178.125,121.5,178.125,8.0,Plan mesh
+154,Wall-WC,1,,Partition,Service,104.625,194.25,104.625,182.875,11.375,Plan mesh
+155,Wall-WC,2,,Partition,Service,99.75,182.875,104.625,182.875,4.875,Plan mesh
+156,Wall-WC,3,,Partition,Service,99.75,182.875,99.75,178.125,4.75,Plan mesh
+157,Wall-WC2,1,,Partition,Service,108.5,194.25,108.5,182.875,11.375,Plan mesh
+158,Wall-WC2,2,,Partition,Service,108.5,182.875,113.5,182.875,5.0,Plan mesh
+159,Wall-WC2,3,,Partition,Service,113.5,182.875,113.5,178.125,4.75,Plan mesh
+160,Wall-Steps1,1,,Reference,Stair lines,101.375,191.375,111.75,191.375,10.375,Reference only
+161,Wall-Steps2,1,,Reference,Stair lines,101.375,188.5,111.75,188.5,10.375,Reference only
+162,Wall-Steps3,1,,Reference,Stair lines,101.375,185.625,111.75,185.625,10.375,Reference only
+163,Wall-Steps4,1,,Reference,Stair lines,94.75,182.875,99.75,182.875,5.0,Reference only
+164,Wall-Steps4,2,,Reference,Stair lines,104.625,182.875,108.5,182.875,3.875,Reference only
+165,Wall-Steps4,3,,Reference,Stair lines,113.5,182.875,121.5,182.875,8.0,Reference only
+166,Wall-272,1,272,Partition,Service,10.5,171.25,60.625,171.25,50.125,Plan mesh
+167,Wall-272,2,272 / 254,Partition,Shared,60.625,171.25,60.625,159.125,12.125,Plan mesh
+168,Wall-272,3,272 / 270,Partition,Shared,10.5,159.125,60.625,159.125,50.125,Plan mesh
+169,Wall-272,4,272,Front,Food,10.5,171.25,10.5,159.125,12.125,Food court
+170,Wall-270,1,270 / 254,Partition,Shared,60.625,159.125,60.625,139.25,19.875,Plan mesh
+171,Wall-270,2,270,Front,Food,10.5,139.25,20.5,139.25,10.0,Food court
+172,Wall-270,3,270 / 266,Partition,Shared,20.5,139.25,60.625,139.25,40.125,Plan mesh
+173,Wall-270,4,270,Front,Food,10.5,159.125,10.5,139.25,19.875,Food court
+174,Wall-266,1,266 / 254,Partition,Shared,60.625,139.25,60.625,119.25,20.0,Plan mesh
+175,Wall-266,2,266 / 264,Partition,Shared,20.5,119.25,60.625,119.25,40.125,Plan mesh
+176,Wall-266,3,266,Front,Food,20.5,139.25,20.5,119.25,20.0,Food court
+177,Wall-264,1,264 / 254,Partition,Shared,60.625,119.25,60.625,99.875,19.375,Plan mesh
+178,Wall-264,2,264 / 262,Partition,Shared,20.5,99.875,40.0,99.875,19.5,Plan mesh
+179,Wall-264,3,264 / 258,Partition,Shared,40.0,99.875,60.625,99.875,20.625,Plan mesh
+180,Wall-264,4,264,Front,Food,20.5,119.25,20.5,99.875,19.375,Food court
+181,Wall-262,1,262,Front,Food,10.375,99.875,20.5,99.875,10.125,Food court
+182,Wall-262,2,262 / 258,Partition,Shared,40.0,99.875,40.0,83.375,16.5,Plan mesh
+183,Wall-262,3,262 / 261,Partition,Shared,10.375,83.375,40.0,83.375,29.625,Plan mesh
+184,Wall-262,4,262,Front,Food,10.375,99.875,10.375,83.375,16.5,Food court
+185,Wall-261,1,261 / 258,Partition,Shared,40.0,83.375,40.0,69.125,14.25,Plan mesh
+186,Wall-261,2,261 / 260,Partition,Shared,10.375,69.125,25.25,69.125,14.875,Plan mesh
+187,Wall-261,3,261 / Court-corner,Partition,Shared,25.25,69.125,40.0,69.125,14.75,Plan mesh
+188,Wall-261,4,261,Front,Food,10.375,83.375,10.375,69.125,14.25,Food court
+189,Wall-260,1,260 / Court-corner,Partition,Shared,25.25,69.125,25.25,54.25,14.875,Plan mesh
+190,Wall-260,2,260,Front,Food,10.375,54.25,25.25,54.25,14.875,Food court
+191,Wall-260,3,260,Front,Food,10.375,69.125,10.375,54.25,14.875,Food court
+192,Wall-Court-corner,1,Court-corner / 258,Partition,Shared,40.0,69.125,40.0,47.5,21.625,Plan mesh
+193,Wall-Court-corner,2,Court-corner,Front,Food,33.5,47.5,40.0,47.5,6.5,Food court
+194,Wall-Court-corner,3,Court-corner,Front,Food,33.5,47.5,25.25,54.25,10.6595,Food court
+195,Wall-258,1,258 / 254,Partition,Shared,60.625,99.875,60.625,29.75,70.125,Plan mesh
+196,Wall-258,2,258,Front,East,40.0,29.75,60.625,29.75,20.625,Center court
+197,Wall-258,3,258,Return,East,40.0,47.5,40.0,29.75,17.75,Center court
+198,Wall-254,1,254,Partition,Service,60.625,171.25,93.125,171.25,32.5,Plan mesh
+199,Wall-254,2,254 / 248,Partition,Shared,93.125,171.25,93.125,29.75,141.5,Plan mesh
+200,Wall-254,3,254,Front,East,60.625,29.75,93.125,29.75,32.5,Center court
+201,Wall-248,1,248,Partition,Service,93.125,171.25,120.25,171.25,27.125,Plan mesh
+202,Wall-248,2,248,Partition,Service,120.25,171.25,120.25,113.375,57.875,Plan mesh
+203,Wall-248,3,248,Partition,Service,120.25,113.375,176.625,113.375,56.375,Plan mesh
+204,Wall-248,4,248 / 246,Partition,Shared,176.625,113.375,176.625,99.625,13.75,Plan mesh
+205,Wall-248,5,248 / 246,Partition,Shared,160.5,99.625,176.625,99.625,16.125,Plan mesh
+206,Wall-248,6,248 / 246,Partition,Shared,160.5,99.625,160.5,75.625,24.0,Plan mesh
+207,Wall-248,7,248 / 247,Partition,Shared,147.125,75.625,160.5,75.625,13.375,Plan mesh
+208,Wall-248,8,248 / 247,Partition,Shared,147.125,75.625,147.125,29.75,45.875,Plan mesh
+209,Wall-248,9,248,Front,East,93.125,29.75,147.125,29.75,54.0,Center court
+210,Wall-247,1,247 / 246,Partition,Shared,160.5,75.625,160.5,29.75,45.875,Plan mesh
+211,Wall-247,2,247,Front,East,147.125,29.75,160.5,29.75,13.375,Center court
+212,Wall-246,1,246,Partition,Service,176.625,113.375,182.5,113.375,5.875,Plan mesh
+213,Wall-246,2,246 / 242,Partition,Shared,182.5,113.375,182.5,79.625,33.75,Plan mesh
+214,Wall-246,3,246 / 244,Partition,Shared,182.5,79.625,182.5,15.625,64.0,Plan mesh
+215,Wall-246,4,246,Front,East,160.5,15.625,182.5,15.625,22.0,Plan mesh
+216,Wall-246,5,246,Return,East,160.5,29.75,160.5,15.625,14.125,Plan mesh
+217,Wall-244,1,244 / 242,Partition,Shared,182.5,79.625,200.25,79.625,17.75,Plan mesh
+218,Wall-244,2,244 / 242,Partition,Shared,200.25,79.625,200.25,15.625,64.0,Plan mesh
+219,Wall-244,3,244,Front,East,182.5,15.625,200.25,15.625,17.75,Plan mesh
+220,Wall-242,1,242,Partition,Service,182.5,113.375,206.875,113.375,24.375,Plan mesh
+221,Wall-242,2,242,Partition,Service,206.875,134.25,206.875,113.375,20.875,Plan mesh
+222,Wall-242,3,242,Partition,Service,206.875,134.25,234.25,134.25,27.375,Plan mesh
+223,Wall-242,4,242 / 238,Partition,Shared,234.25,134.25,234.25,15.625,118.625,Plan mesh
+224,Wall-242,5,242,Front,East,200.25,15.625,234.25,15.625,34.0,Plan mesh
+225,Wall-238,1,238,Partition,Service,234.25,134.25,336.57999,134.25,102.32999,Plan mesh
+226,Wall-238,2,238 / 226,Partition,Shared,336.57999,134.25,336.57999,15.625,118.625,Plan mesh
+227,Wall-238,3,238,Front,East,234.25,15.625,336.57999,15.625,102.32999,Plan mesh
+228,Wall-226,1,226,Partition,Service,336.57999,179.75,390.5,179.75,53.92001,Plan mesh
+229,Wall-226,2,226,Boundary,North,390.5,179.75,390.5,162.125,17.625,Plan mesh
+230,Wall-226,3,226 / 224,Partition,Shared,375.75,162.125,390.5,162.125,14.75,Plan mesh
+231,Wall-226,4,226 / 224,Partition,Shared,375.75,162.125,375.75,100.125,62.0,Plan mesh
+232,Wall-226,5,226 / 224,Partition,Shared,371.75,100.125,375.75,100.125,4.0,Plan mesh
+233,Wall-226,6,226 / 224,Partition,Shared,371.75,100.125,371.75,15.625,84.5,Plan mesh
+234,Wall-226,7,226,Front,East,336.57999,15.625,371.75,15.625,35.17001,Plan mesh
+235,Wall-226,8,226,Partition,Service,336.57999,179.75,336.57999,134.25,45.5,Plan mesh
+236,Wall-224,1,224,Boundary,North,390.5,162.125,390.5,160.5,1.625,Plan mesh
+237,Wall-224,2,224,Partition,Service,390.5,160.5,400.75,160.5,10.25,Plan mesh
+238,Wall-224,3,224,Boundary,Anchor,400.75,160.5,400.75,15.625,144.875,Plan mesh
+239,Wall-224,4,224,Front,East,371.75,15.625,400.75,15.625,29.0,Plan mesh
+240,Wall-Office-Max,1,Office-Max,Boundary,North,159.875,281.875,164.0,281.875,4.125,Exterior shell
+241,Wall-Office-Max,2,Office-Max,Boundary,North,164.0,281.875,300.875,281.875,136.875,Exterior shell
+242,Wall-Office-Max,3,Office-Max / Annex,Partition,Shared,300.875,281.875,300.875,140.0,141.875,Plan mesh
+243,Wall-Office-Max,4,Office-Max,Partition,Service,200.25,140.0,300.875,140.0,100.625,Plan mesh
+244,Wall-Office-Max,5,Office-Max,Partition,Service,200.25,140.0,200.25,119.0,21.0,Plan mesh
+245,Wall-Office-Max,6,Office-Max,Partition,Service,126.25,119.0,200.25,119.0,74.0,Plan mesh
+246,Wall-Office-Max,7,Office-Max,Partition,Service,126.25,201.75,126.25,171.25,30.5,Plan mesh
+247,Wall-Office-Max,8,Office-Max,Partition,Service,126.25,171.25,126.25,119.0,52.25,Plan mesh
+248,Wall-Office-Max,9,Office-Max,Partition,Service,126.25,201.75,139.25,201.75,13.0,Plan mesh
+249,Wall-Office-Max,10,Office-Max,Partition,Service,139.25,201.75,159.875,201.75,20.625,Plan mesh
+250,Wall-Office-Max,11,Office-Max,Partition,Service,159.875,281.875,159.875,260.625,21.25,Plan mesh
+251,Wall-Office-Max,12,Office-Max,Partition,Service,159.875,260.625,159.875,201.75,58.875,Plan mesh
+252,Wall-Annex,1,Annex,Boundary,North,300.875,281.875,350.0,281.875,49.125,Exterior shell
+253,Wall-Annex,2,Annex / Cicis,Partition,Shared,350.0,281.875,350.0,185.0,96.875,Plan mesh
+254,Wall-Annex,3,Annex,Partition,Service,330.5,185.0,350.0,185.0,19.5,Plan mesh
+255,Wall-Annex,4,Annex,Partition,Service,330.5,185.0,330.5,140.0,45.0,Plan mesh
+256,Wall-Annex,5,Annex,Partition,Service,300.875,140.0,330.5,140.0,29.625,Plan mesh
+257,Wall-Cicis,1,Cicis,Boundary,North,350.0,281.875,386.75,281.875,36.75,Exterior shell
+258,Wall-Cicis,2,Cicis,Boundary,North,386.75,281.875,390.5,281.875,3.75,Exterior shell
+259,Wall-Cicis,3,Cicis,Boundary,North,390.5,281.875,390.5,185.0,96.875,Plan mesh
+260,Wall-Cicis,4,Cicis,Partition,Service,350.0,185.0,390.5,185.0,40.5,Plan mesh
+261,Wall-Corridor,1,,Partition,Service,120.25,171.25,126.25,171.25,6.0,Plan mesh
+262,Wall-Bay,1,,Partition,Service,139.25,201.75,139.25,194.875,6.875,Plan mesh
+263,Wall-Bay,2,,Partition,Service,139.25,194.875,139.25,171.5,23.375,Plan mesh
+264,Wall-Bay,3,,Partition,Service,130.625,171.5,139.25,171.5,8.625,Plan mesh
+265,Wall-Bay2,1,,Partition,Service,129.875,194.875,139.25,194.875,9.375,Plan mesh
+266,Wall-Rear-A,1,,Partition,Service,121.5,201.75,126.25,201.75,4.75,Plan mesh
+267,Wall-Return,1,,Partition,Service,390.5,185.0,390.5,179.75,5.25,Plan mesh
+268,Wall-Rear-outline,1,,Reference,Roof or screen,399.75,295.0,399.75,205.75,89.25,Reference only
+269,Wall-Rear-outline,2,,Reference,Roof or screen,150.875,295.0,399.75,295.0,248.875,Reference only
+270,Wall-Rear-outline,3,,Reference,Roof or screen,150.875,295.0,150.875,260.625,34.375,Reference only
+271,Wall-Rear-outline,4,,Reference,Roof or screen,150.875,260.625,159.875,260.625,9.0,Reference only
+272,Wall-Rear-outline,5,,Reference,Roof or screen,159.875,284.625,159.875,281.875,2.75,Reference only
+273,Wall-Rear-outline,6,,Reference,Roof or screen,159.875,284.625,164.0,284.625,4.125,Reference only
+274,Wall-Rear-outline,7,,Reference,Roof or screen,164.0,284.625,164.0,281.875,2.75,Reference only
+275,Wall-Roof,1,,Reference,Roof or screen,386.75,286.0,386.75,281.875,4.125,Reference only
+276,Wall-Roof,2,,Reference,Roof or screen,386.75,286.0,390.5,286.0,3.75,Reference only
+277,Wall-Roof,3,,Reference,Roof or screen,390.5,286.0,390.5,281.875,4.125,Reference only
+278,Wall-West-anchor,1,,Reference,Cropped anchor extension,-426.625,212.375,-400.75,212.375,25.875,Reference only
+279,Wall-West-anchor,2,,Return,D,-400.75,212.375,-400.75,180.25,32.125,Plan mesh
+280,Wall-West-anchor,3,,Return,D,-400.75,180.25,-395.875,180.25,4.875,Plan mesh
+281,Wall-West-anchor,4,,Return,D,-395.875,180.25,-395.875,174.125,6.125,Plan mesh
+282,Wall-West-anchor,5,,Opening,D,-395.875,174.125,-384.0,174.125,11.875,Reference only
+283,Wall-West-anchor,6,,Return,D,-384.0,180.375,-384.0,174.125,6.25,Plan mesh
+284,Wall-West-anchor,7,,Return,D,-384.0,180.375,-379.75,180.375,4.25,Plan mesh
+285,Wall-West-seam,1,,Seam,West,-400.75,180.25,-400.75,-26.625,206.875,Reference only
+286,Wall-West-seam,2,202,Boundary,Anchor,-400.75,-26.625,-400.75,-178.125,151.5,Plan mesh
+287,Wall-West-seam,3,202,Boundary,South,-400.75,-178.125,-359.25,-178.125,41.5,Exterior shell
+288,Wall-West-return,1,,Reference,Cropped anchor extension,-455.125,-222.125,-400.75,-222.125,54.375,Reference only
+289,Wall-West-return,2,,Reference,Cropped anchor extension,-400.75,-178.125,-400.75,-222.125,44.0,Reference only
+290,Wall-East-anchor,1,,Reference,Cropped anchor extension,400.75,160.5,442.75,160.5,42.0,Reference only
+291,Wall-East-anchor,2,,Seam,East,400.75,15.625,400.75,-179.125,194.75,Reference only
+292,Wall-East-anchor,3,,Seam,East,395.125,-179.125,400.75,-179.125,5.625,Reference only
+293,Wall-East-return,1,,Reference,Cropped anchor extension,400.75,-193.75,441.625,-193.75,40.875,Reference only
+294,Wall-East-return,2,,Reference,Cropped anchor extension,400.75,-179.125,400.75,-193.75,14.625,Reference only
+295,Wall-202,1,202,Front,West,-400.75,-26.625,-371.875,-26.625,28.875,Plan mesh
+296,Wall-202,2,202 / 175,Partition,Shared,-371.875,-26.625,-371.875,-139.5,112.875,Plan mesh
+297,Wall-202,3,202 / 175,Partition,Shared,-371.875,-139.5,-359.25,-139.5,12.625,Plan mesh
+298,Wall-202,4,202 / 175,Partition,Shared,-359.25,-139.5,-359.25,-165.75,26.25,Plan mesh
+299,Wall-202,5,202 / Dock,Partition,Shared,-359.25,-165.75,-359.25,-178.125,12.375,Plan mesh
+300,Wall-175,1,175,Front,West,-371.875,-26.625,-349.125,-26.625,22.75,Plan mesh
+301,Wall-175,2,175 / Old-Navy,Partition,Shared,-349.125,-26.625,-349.125,-165.75,139.125,Plan mesh
+302,Wall-175,3,175 / Dock,Partition,Shared,-359.25,-165.75,-349.125,-165.75,10.125,Plan mesh
+303,Wall-Old-Navy,1,Old-Navy,Front,West,-349.125,-15.375,-189.125,-15.375,160.0,Plan mesh
+304,Wall-Old-Navy,2,Old-Navy,Return,C,-189.125,-15.375,-189.125,-161.04501,145.67001,Entrance C
+305,Wall-Old-Navy,3,Old-Navy,Boundary,South,-239.375,-161.04501,-189.125,-161.04501,50.25,Exterior shell
+306,Wall-Old-Navy,4,Old-Navy,Partition,Service,-239.375,-161.04501,-239.375,-177.25,16.20499,Plan mesh
+307,Wall-Old-Navy,5,Old-Navy,Boundary,South,-292.625,-177.25,-239.375,-177.25,53.25,Exterior shell
+308,Wall-Old-Navy,6,Old-Navy / Dock-return,Partition,Shared,-292.625,-165.75,-292.625,-177.25,11.5,Plan mesh
+309,Wall-Old-Navy,7,Old-Navy / Dock,Partition,Shared,-349.125,-165.75,-320.25,-165.75,28.875,Plan mesh
+310,Wall-Old-Navy,8,Old-Navy / M2,Partition,Shared,-320.25,-165.75,-299.625,-165.75,20.625,Plan mesh
+311,Wall-Old-Navy,9,Old-Navy / Dock-return,Partition,Shared,-299.625,-165.75,-292.625,-165.75,7.0,Plan mesh
+312,Wall-Old-Navy,10,Old-Navy,Return,West,-349.125,-15.375,-349.125,-26.625,11.25,Plan mesh
+313,Wall-Dock,1,Dock / M2,Partition,Shared,-320.25,-165.75,-320.25,-178.125,12.375,Plan mesh
+314,Wall-Dock,2,Dock,Boundary,South,-359.25,-178.125,-320.25,-178.125,39.0,Exterior shell
+315,Wall-M2,1,M2 / Dock-return,Partition,Shared,-299.625,-165.75,-299.625,-178.125,12.375,Plan mesh
+316,Wall-M2,2,M2,Boundary,South,-320.25,-178.125,-299.625,-178.125,20.625,Exterior shell
+317,Wall-Dock-return,1,Dock-return,Partition,Service,-292.625,-177.25,-292.625,-178.125,0.875,Plan mesh
+318,Wall-Dock-return,2,Dock-return,Boundary,South,-299.625,-178.125,-292.625,-178.125,7.0,Exterior shell
+319,Wall-512,1,512,Front,West,-169.625,-15.875,-140.375,-15.875,29.25,Center court
+320,Wall-512,2,512 / 516,Partition,Shared,-140.375,-15.875,-140.375,-66.5,50.625,Plan mesh
+321,Wall-512,3,512 / 506,Partition,Shared,-159.375,-66.5,-140.375,-66.5,19.0,Plan mesh
+322,Wall-512,4,512 / Utility-512,Partition,Shared,-159.375,-50.625,-159.375,-66.5,15.875,Plan mesh
+323,Wall-512,5,512 / Utility-512,Partition,Shared,-169.625,-50.625,-159.375,-50.625,10.25,Plan mesh
+324,Wall-512,6,512,Front,C,-169.625,-15.875,-169.625,-50.625,34.75,Entrance C
+325,Wall-Utility-512,1,Utility-512 / 506,Partition,Shared,-169.625,-66.5,-159.375,-66.5,10.25,Plan mesh
+326,Wall-Utility-512,2,Utility-512,Return,C,-169.625,-50.625,-169.625,-66.5,15.875,Entrance C
+327,Wall-516,1,516,Front,West,-140.375,-15.875,-119.5,-15.875,20.875,Center court
+328,Wall-516,2,516 / 518,Partition,Shared,-119.5,-15.875,-119.5,-66.5,50.625,Plan mesh
+329,Wall-516,3,516 / 506,Partition,Shared,-140.375,-66.5,-119.5,-66.5,20.875,Plan mesh
+330,Wall-518,1,518,Front,West,-119.5,-15.875,-100.5,-15.875,19.0,Center court
+331,Wall-518,2,518 / 522,Partition,Shared,-100.5,-15.875,-100.5,-100.25,84.375,Plan mesh
+332,Wall-518,3,518,Partition,Service,-100.5,-100.25,-100.5,-108.125,7.875,Plan mesh
+333,Wall-518,4,518,Partition,Service,-119.5,-108.125,-100.5,-108.125,19.0,Plan mesh
+334,Wall-518,5,518 / 506,Partition,Shared,-119.5,-66.5,-119.5,-108.125,41.625,Plan mesh
+335,Wall-522,1,522,Front,West,-100.5,-15.875,-80.25,-15.875,20.25,Center court
+336,Wall-522,2,522 / 524,Partition,Shared,-80.25,-15.875,-80.25,-100.25,84.375,Plan mesh
+337,Wall-522,3,522,Partition,Service,-100.5,-100.25,-80.25,-100.25,20.25,Plan mesh
+338,Wall-524,1,524,Front,West,-80.25,-15.875,-54.125,-15.875,26.125,Plan mesh
+339,Wall-524,2,524 / 526,Partition,Shared,-54.125,-15.875,-54.125,-60.375,44.5,Plan mesh
+340,Wall-524,3,524 / 526,Partition,Shared,-54.125,-60.375,-39.75,-60.375,14.375,Plan mesh
+341,Wall-524,4,524 / Palais-Royal,Partition,Shared,-39.75,-60.375,-39.75,-100.25,39.875,Plan mesh
+342,Wall-524,5,524,Partition,Service,-80.25,-100.25,-74.625,-100.25,5.625,Plan mesh
+343,Wall-524,6,524 / Rear-530,Partition,Shared,-74.625,-100.25,-39.75,-100.25,34.875,Plan mesh
+344,Wall-526,1,526,Front,West,-54.125,-15.875,-39.75,-15.875,14.375,Center court
+345,Wall-526,2,526,Return,West,-39.75,-15.875,-39.75,-25.0,9.125,Plan mesh
+346,Wall-526,3,526 / Palais-Royal,Partition,Shared,-39.75,-25.0,-39.75,-60.375,35.375,Plan mesh
+347,Wall-506,1,506,Partition,Service,-119.5,-108.125,-119.5,-123.5,15.375,Plan mesh
+348,Wall-506,2,506 / 502,Partition,Shared,-169.625,-123.5,-141.0,-123.5,28.625,Plan mesh
+349,Wall-506,3,506 / 500,Partition,Shared,-141.0,-123.5,-119.5,-123.5,21.5,Plan mesh
+350,Wall-506,4,506,Front,C,-169.625,-66.5,-169.625,-123.5,57.0,Entrance C
+351,Wall-502,1,502 / 500,Partition,Shared,-141.0,-123.5,-141.0,-146.875,23.375,Plan mesh
+352,Wall-502,2,502 / 500,Partition,Shared,-141.0,-146.875,-125.75,-146.875,15.25,Plan mesh
+353,Wall-502,3,502,Partition,Service,-125.75,-146.875,-125.75,-156.625,9.75,Plan mesh
+354,Wall-502,4,502,Partition,Service,-127.375,-156.625,-125.75,-156.625,1.625,Plan mesh
+355,Wall-502,5,502,Partition,Service,-127.375,-156.625,-127.375,-161.04501,4.42001,Plan mesh
+356,Wall-502,6,502,Boundary,South,-169.625,-161.04501,-127.375,-161.04501,42.25,Exterior shell
+357,Wall-502,7,502,Front,C,-169.625,-123.5,-169.625,-161.04501,37.54501,Entrance C
+358,Wall-500,1,500,Partition,Service,-119.5,-123.5,-119.5,-133.25,9.75,Plan mesh
+359,Wall-500,2,500,Partition,Service,-125.75,-133.25,-119.5,-133.25,6.25,Plan mesh
+360,Wall-500,3,500,Partition,Service,-125.75,-133.25,-125.75,-146.875,13.625,Plan mesh
+361,Wall-Rear-530,1,Rear-530,Partition,Service,-114.375,-114.5,-95.375,-114.5,19.0,Plan mesh
+362,Wall-Rear-530,2,Rear-530,Partition,Service,-95.375,-105.375,-95.375,-114.5,9.125,Plan mesh
+363,Wall-Rear-530,3,Rear-530,Partition,Service,-95.375,-105.375,-74.625,-105.375,20.75,Plan mesh
+364,Wall-Rear-530,4,Rear-530,Partition,Service,-74.625,-100.25,-74.625,-105.375,5.125,Plan mesh
+365,Wall-Rear-530,5,Rear-530 / Palais-Royal,Partition,Shared,-39.75,-100.25,-39.75,-136.125,35.875,Plan mesh
+366,Wall-Rear-530,6,Rear-530 / Palais-Royal,Partition,Shared,-114.375,-136.125,-39.75,-136.125,74.625,Plan mesh
+367,Wall-Rear-530,7,Rear-530,Partition,Service,-114.375,-114.5,-114.375,-136.125,21.625,Plan mesh
+368,Wall-Palais-Royal,1,Palais-Royal,Front,Palais,-39.75,-25.0,40.25,-25.0,80.0,Center court
+369,Wall-Palais-Royal,2,Palais-Royal / 532,Partition,Shared,40.25,-25.0,40.25,-40.5,15.5,Plan mesh
+370,Wall-Palais-Royal,3,Palais-Royal / 532,Partition,Shared,40.25,-40.5,60.25,-40.5,20.0,Plan mesh
+371,Wall-Palais-Royal,4,Palais-Royal / 533W,Partition,Shared,60.25,-40.5,80.0,-40.5,19.75,Plan mesh
+372,Wall-Palais-Royal,5,Palais-Royal / 533,Partition,Shared,80.0,-40.5,100.875,-40.5,20.875,Plan mesh
+373,Wall-Palais-Royal,6,Palais-Royal / 534,Partition,Shared,100.875,-40.5,120.625,-40.5,19.75,Plan mesh
+374,Wall-Palais-Royal,7,Palais-Royal / 542,Partition,Shared,120.625,-40.5,120.625,-100.125,59.625,Plan mesh
+375,Wall-Palais-Royal,8,Palais-Royal / Office,Partition,Shared,120.625,-100.125,120.625,-155.0,54.875,Plan mesh
+376,Wall-Palais-Royal,9,Palais-Royal / Utility-3,Partition,Shared,120.625,-155.0,120.625,-168.25,13.25,Plan mesh
+377,Wall-Palais-Royal,10,Palais-Royal,Partition,Service,120.625,-168.25,120.625,-178.125,9.875,Plan mesh
+378,Wall-Palais-Royal,11,Palais-Royal,Boundary,South,-120.25,-178.125,120.625,-178.125,240.875,Exterior shell
+379,Wall-Palais-Royal,12,Palais-Royal,Partition,Service,-120.25,-136.125,-120.25,-178.125,42.0,Plan mesh
+380,Wall-Palais-Royal,13,Palais-Royal,Partition,Service,-120.25,-136.125,-119.5,-136.125,0.75,Plan mesh
+381,Wall-Palais-Royal,14,Palais-Royal,Partition,Service,-119.5,-136.125,-114.375,-136.125,5.125,Plan mesh
+382,Wall-532,1,532,Front,East,40.25,-0.5,60.25,-0.5,20.0,Center court
+383,Wall-532,2,532 / 533W,Partition,Shared,60.25,-0.5,60.25,-40.5,40.0,Plan mesh
+384,Wall-532,3,532,Return,East,40.25,-0.5,40.25,-25.0,24.5,Center court
+385,Wall-533W,1,533W,Front,East,60.25,-0.5,80.0,-0.5,19.75,Center court
+386,Wall-533W,2,533W / 533,Partition,Shared,80.0,-0.5,80.0,-40.5,40.0,Plan mesh
+387,Wall-533,1,533,Front,East,80.0,-0.5,100.875,-0.5,20.875,Center court
+388,Wall-533,2,533 / 534,Partition,Shared,100.875,-0.5,100.875,-40.5,40.0,Plan mesh
+389,Wall-534,1,534,Front,East,100.875,-0.5,120.625,-0.5,19.75,Center court
+390,Wall-534,2,534,Return,East,120.625,-0.5,120.625,-15.375,14.875,Plan mesh
+391,Wall-534,3,534 / 542,Partition,Shared,120.625,-15.375,120.625,-40.5,25.125,Plan mesh
+392,Wall-542,1,542,Front,East,120.625,-15.375,145.125,-15.375,24.5,Plan mesh
+393,Wall-542,2,542 / 544,Partition,Shared,145.125,-15.375,145.125,-100.125,84.75,Plan mesh
+394,Wall-542,3,542 / Office,Partition,Shared,120.625,-100.125,140.5,-100.125,19.875,Plan mesh
+395,Wall-542,4,542,Partition,Service,140.5,-100.125,145.125,-100.125,4.625,Plan mesh
+396,Wall-544,1,544,Front,East,145.125,-15.375,160.125,-15.375,15.0,Plan mesh
+397,Wall-544,2,544 / 546,Partition,Shared,160.125,-15.375,160.125,-100.125,84.75,Plan mesh
+398,Wall-544,3,544,Partition,Service,145.125,-100.125,160.125,-100.125,15.0,Plan mesh
+399,Wall-546,1,546,Front,East,160.125,-15.375,176.0,-15.375,15.875,Plan mesh
+400,Wall-546,2,546 / 548,Partition,Shared,176.0,-15.375,176.0,-100.125,84.75,Plan mesh
+401,Wall-546,3,546,Partition,Service,160.125,-100.125,176.0,-100.125,15.875,Plan mesh
+402,Wall-548,1,548,Front,East,176.0,-15.375,199.875,-15.375,23.875,Plan mesh
+403,Wall-548,2,548 / 550,Partition,Shared,199.875,-15.375,199.875,-100.125,84.75,Plan mesh
+404,Wall-548,3,548,Partition,Service,176.0,-100.125,199.875,-100.125,23.875,Plan mesh
+405,Wall-550,1,550,Front,East,199.875,-15.375,225.75,-15.375,25.875,Plan mesh
+406,Wall-550,2,550 / 552,Partition,Shared,225.75,-15.375,225.75,-80.125,64.75,Plan mesh
+407,Wall-550,3,550 / 552,Partition,Shared,225.75,-80.125,250.125,-80.125,24.375,Plan mesh
+408,Wall-550,4,550,Front,B,250.125,-80.125,250.125,-116.25,36.125,Entrance B
+409,Wall-550,5,550,Partition,Service,199.875,-116.25,250.125,-116.25,50.25,Plan mesh
+410,Wall-550,6,550,Partition,Service,199.875,-100.125,199.875,-116.25,16.125,Plan mesh
+411,Wall-552,1,552,Front,East,225.75,-15.375,250.125,-15.375,24.375,Plan mesh
+412,Wall-552,2,552,Front,B,250.125,-15.375,250.125,-80.125,64.75,Entrance B
+413,Wall-Office,1,Office,Partition,Service,140.5,-100.125,140.5,-106.375,6.25,Plan mesh
+414,Wall-Office,2,Office,Partition,Service,140.5,-106.375,170.375,-106.375,29.875,Plan mesh
+415,Wall-Office,3,Office / Rear-460,Partition,Shared,170.375,-106.375,170.375,-120.25,13.875,Plan mesh
+416,Wall-Office,4,Office,Partition,Service,154.0,-120.25,160.125,-120.25,6.125,Plan mesh
+417,Wall-Office,5,Office / 460,Partition,Shared,160.125,-120.25,170.375,-120.25,10.25,Plan mesh
+418,Wall-Office,6,Office,Partition,Service,154.0,-120.25,154.0,-155.0,34.75,Plan mesh
+419,Wall-Office,7,Office / Utility-3,Partition,Shared,120.625,-155.0,128.75,-155.0,8.125,Plan mesh
+420,Wall-Office,8,Office / M3,Partition,Shared,128.75,-155.0,150.25,-155.0,21.5,Plan mesh
+421,Wall-Office,9,Office,Partition,Service,150.25,-155.0,154.0,-155.0,3.75,Plan mesh
+422,Wall-M3,1,M3,Partition,Service,150.25,-155.0,150.25,-168.25,13.25,Plan mesh
+423,Wall-M3,2,M3 / Utility-4,Partition,Shared,128.75,-168.25,150.25,-168.25,21.5,Plan mesh
+424,Wall-M3,3,M3 / Utility-3,Partition,Shared,128.75,-155.0,128.75,-168.25,13.25,Plan mesh
+425,Wall-Utility-3,1,Utility-3,Partition,Service,120.625,-168.25,128.75,-168.25,8.125,Plan mesh
+426,Wall-Utility-4,1,Utility-4,Partition,Service,150.25,-168.25,150.25,-178.5,10.25,Plan mesh
+427,Wall-Utility-4,2,Utility-4,Boundary,South,128.75,-178.5,150.25,-178.5,21.5,Exterior shell
+428,Wall-Utility-4,3,Utility-4,Partition,Service,128.75,-168.25,128.75,-178.5,10.25,Plan mesh
+429,Wall-454S,1,454S / 460,Partition,Shared,160.125,-144.875,175.5,-144.875,15.375,Plan mesh
+430,Wall-454S,2,454S / 462,Partition,Shared,175.5,-144.875,175.5,-154.5,9.625,Plan mesh
+431,Wall-454S,3,454S / 462,Partition,Shared,175.5,-154.5,183.375,-154.5,7.875,Plan mesh
+432,Wall-454S,4,454S / 462,Partition,Shared,183.375,-154.5,183.375,-164.25,9.75,Plan mesh
+433,Wall-454S,5,454S / 462,Partition,Shared,175.625,-164.25,183.375,-164.25,7.75,Plan mesh
+434,Wall-454S,6,454S / 462,Partition,Shared,175.625,-164.25,175.625,-171.125,6.875,Plan mesh
+435,Wall-454S,7,454S / 462,Partition,Shared,160.125,-171.125,175.625,-171.125,15.5,Plan mesh
+436,Wall-454S,8,454S,Partition,Service,160.125,-144.875,160.125,-168.25,23.375,Plan mesh
+437,Wall-454S,9,454S,Partition,Service,160.125,-168.25,160.125,-171.125,2.875,Plan mesh
+438,Wall-460,1,460 / Rear-460,Partition,Shared,170.375,-120.25,194.625,-120.25,24.25,Plan mesh
+439,Wall-460,2,460,Partition,Service,194.625,-120.25,250.75,-120.25,56.125,Plan mesh
+440,Wall-460,3,460,Front,B,250.75,-120.25,250.75,-144.875,24.625,Entrance B
+441,Wall-460,4,460 / 462,Partition,Shared,175.5,-144.875,225.875,-144.875,50.375,Plan mesh
+442,Wall-460,5,460 / 464,Partition,Shared,225.875,-144.875,250.75,-144.875,24.875,Plan mesh
+443,Wall-460,6,460,Partition,Service,160.125,-120.25,160.125,-144.875,24.625,Plan mesh
+444,Wall-464,1,464,Front,B,250.75,-144.875,250.75,-159.25,14.375,Entrance B
+445,Wall-464,2,464 / 462,Partition,Shared,225.875,-159.25,250.75,-159.25,24.875,Plan mesh
+446,Wall-464,3,464 / 462,Partition,Shared,225.875,-144.875,225.875,-159.25,14.375,Plan mesh
+447,Wall-462,1,462,Front,B,250.75,-159.25,250.75,-178.75,19.5,Entrance B
+448,Wall-462,2,462,Boundary,South,160.125,-178.75,250.75,-178.75,90.625,Exterior shell
+449,Wall-462,3,462,Partition,Service,160.125,-171.125,160.125,-178.75,7.625,Plan mesh
+450,Wall-Rear-460,1,Rear-460,Partition,Service,170.375,-106.375,194.625,-106.375,24.25,Plan mesh
+451,Wall-Rear-460,2,Rear-460,Partition,Service,194.625,-106.375,194.625,-120.25,13.875,Plan mesh
+452,Wall-Hall,1,,Partition,Service,150.25,-168.25,160.125,-168.25,9.875,Plan mesh
+453,Wall-Hall2,1,,Partition,Service,-119.5,-133.25,-119.5,-136.125,2.875,Plan mesh
+454,Wall-Hall3,1,,Partition,Service,-119.5,-136.125,-119.5,-161.04501,24.92001,Plan mesh
+455,Wall-Hall3,2,,Partition,Service,-127.375,-161.04501,-119.5,-161.04501,7.875,Plan mesh
+456,Wall-Hall4,1,,Opening,C,-189.125,-161.04501,-169.625,-161.04501,19.5,Reference only
+457,Wall-314,1,314,Front,East,270.25,-17.625,300.375,-17.625,30.125,Plan mesh
+458,Wall-314,2,314 / 320,Partition,Shared,300.375,-17.625,300.375,-65.875,48.25,Plan mesh
+459,Wall-314,3,314 / 310,Partition,Shared,270.25,-65.875,300.375,-65.875,30.125,Plan mesh
+460,Wall-314,4,314,Front,B,270.25,-17.625,270.25,-65.875,48.25,Entrance B
+461,Wall-320,1,320,Front,East,300.375,-17.625,320.375,-17.625,20.0,Plan mesh
+462,Wall-320,2,320 / 326,Partition,Shared,320.375,-17.625,320.375,-65.875,48.25,Plan mesh
+463,Wall-320,3,320 / 310,Partition,Shared,300.375,-65.875,312.375,-65.875,12.0,Plan mesh
+464,Wall-320,4,320 / 326,Partition,Shared,312.375,-65.875,320.375,-65.875,8.0,Plan mesh
+465,Wall-310,1,310 / 326,Partition,Shared,312.375,-65.875,312.375,-94.5,28.625,Plan mesh
+466,Wall-310,2,310 / 308,Partition,Shared,270.25,-94.5,312.375,-94.5,42.125,Plan mesh
+467,Wall-310,3,310,Front,B,270.25,-65.875,270.25,-94.5,28.625,Entrance B
+468,Wall-308,1,308 / 326,Partition,Shared,312.375,-94.5,312.375,-114.625,20.125,Plan mesh
+469,Wall-308,2,308 / 306,Partition,Shared,270.25,-114.625,312.375,-114.625,42.125,Plan mesh
+470,Wall-308,3,308,Front,B,270.25,-94.5,270.25,-114.625,20.125,Entrance B
+471,Wall-306,1,306 / 326,Partition,Shared,312.375,-114.625,312.375,-120.375,5.75,Plan mesh
+472,Wall-306,2,306 / 326,Partition,Shared,312.375,-120.375,319.875,-120.375,7.5,Plan mesh
+473,Wall-306,3,306 / 326,Partition,Shared,319.875,-120.375,319.875,-125.625,5.25,Plan mesh
+474,Wall-306,4,306,Partition,Service,319.875,-125.625,319.875,-131.375,5.75,Plan mesh
+475,Wall-306,5,306 / 302,Partition,Shared,309.875,-131.375,319.875,-131.375,10.0,Plan mesh
+476,Wall-306,6,306 / 302,Partition,Shared,309.875,-131.375,309.875,-140.5,9.125,Plan mesh
+477,Wall-306,7,306 / 302,Partition,Shared,270.25,-140.5,309.875,-140.5,39.625,Plan mesh
+478,Wall-306,8,306,Front,B,270.25,-114.625,270.25,-140.5,25.875,Entrance B
+479,Wall-326,1,326,Front,East,320.375,-17.625,341.625,-17.625,21.25,Plan mesh
+480,Wall-326,2,326 / 324,Partition,Shared,341.625,-17.625,341.625,-125.625,108.0,Plan mesh
+481,Wall-326,3,326,Partition,Service,319.875,-125.625,341.625,-125.625,21.75,Plan mesh
+482,Wall-324,1,324,Front,East,341.625,-17.625,373.375,-17.625,31.75,Plan mesh
+483,Wall-324,2,324 / 325,Partition,Shared,373.375,-17.625,373.375,-127.5,109.875,Plan mesh
+484,Wall-324,3,324 / 325,Partition,Shared,373.375,-127.5,394.5,-127.5,21.125,Plan mesh
+485,Wall-324,4,324,Boundary,Anchor,394.5,-127.5,394.5,-134.375,6.875,Plan mesh
+486,Wall-324,5,324,Partition,Service,341.625,-134.375,394.5,-134.375,52.875,Plan mesh
+487,Wall-324,6,324,Partition,Service,341.625,-125.625,341.625,-134.375,8.75,Plan mesh
+488,Wall-325,1,325,Front,East,373.375,-17.625,394.5,-17.625,21.125,Plan mesh
+489,Wall-325,2,325,Boundary,Anchor,394.5,-17.625,394.5,-127.5,109.875,Plan mesh
+490,Wall-302,1,302,Partition,Service,319.875,-131.375,335.5,-131.375,15.625,Plan mesh
+491,Wall-302,2,302,Partition,Service,335.5,-131.375,335.5,-140.625,9.25,Plan mesh
+492,Wall-302,3,302,Partition,Service,335.5,-140.625,395.125,-140.625,59.625,Plan mesh
+493,Wall-302,4,302,Boundary,Anchor,395.125,-140.625,395.125,-179.125,38.5,Plan mesh
+494,Wall-302,5,302,Boundary,South,310.125,-179.125,320.125,-179.125,10.0,Exterior shell
+495,Wall-302,6,302,Boundary,South,320.125,-179.125,335.75,-179.125,15.625,Exterior shell
+496,Wall-302,7,302,Boundary,South,335.75,-179.125,341.875,-179.125,6.125,Exterior shell
+497,Wall-302,8,302,Boundary,South,341.875,-179.125,395.125,-179.125,53.25,Exterior shell
+498,Wall-302,9,302 / 300,Partition,Shared,310.125,-160.625,310.125,-171.0,10.375,Plan mesh
+499,Wall-302,10,302 / 300,Partition,Shared,310.125,-171.0,310.125,-179.125,8.125,Plan mesh
+500,Wall-302,11,302 / 300,Partition,Shared,270.25,-160.625,310.125,-160.625,39.875,Plan mesh
+501,Wall-302,12,302,Front,B,270.25,-140.5,270.25,-160.625,20.125,Entrance B
+502,Wall-300,1,300,Boundary,South,270.25,-179.125,310.125,-179.125,39.875,Exterior shell
+503,Wall-300,2,300,Front,B,270.25,-160.625,270.25,-179.125,18.5,Entrance B
+504,Wall-Passage-B,1,,Return,B,270.25,-179.125,270.25,-183.5,4.375,Entrance B
+505,Wall-Passage-B2,1,,Return,B,250.75,-178.75,250.75,-183.5,4.75,Entrance B
+506,Wall-Rear-door,1,,Partition,Back of house,310.125,-171.0,320.125,-171.0,10.0,Plan mesh
+507,Wall-Rear-door,2,,Partition,Back of house,320.125,-171.0,320.125,-179.125,8.125,Plan mesh
+508,Wall-Rear-door2,1,,Partition,Back of house,335.75,-171.625,335.75,-179.125,7.5,Plan mesh
+509,Wall-Rear-door2,2,,Partition,Back of house,335.75,-171.625,341.875,-171.625,6.125,Plan mesh
+510,Wall-Rear-door2,3,,Partition,Back of house,341.875,-171.625,341.875,-179.125,7.5,Plan mesh
+511,Wall-K-CC,1,K-CC,Reference,Kiosk,-153.75,30.125,-137.375,30.125,16.375,Reference only
+512,Wall-K-CC,2,K-CC,Reference,Kiosk,-137.375,30.125,-137.375,19.875,10.25,Reference only
+513,Wall-K-CC,3,K-CC,Reference,Kiosk,-153.75,19.875,-137.375,19.875,16.375,Reference only
+514,Wall-K-CC,4,K-CC,Reference,Kiosk,-153.75,30.125,-153.75,19.875,10.25,Reference only
+515,Wall-K-MA,1,K-MA,Reference,Kiosk,-127.0,30.125,-111.25,30.125,15.75,Reference only
+516,Wall-K-MA,2,K-MA,Reference,Kiosk,-111.25,30.125,-111.25,19.875,10.25,Reference only
+517,Wall-K-MA,3,K-MA,Reference,Kiosk,-127.0,19.875,-111.25,19.875,15.75,Reference only
+518,Wall-K-MA,4,K-MA,Reference,Kiosk,-127.0,30.125,-127.0,19.875,10.25,Reference only
+519,Wall-K-EB,1,K-EB,Reference,Kiosk,-79.625,30.25,-63.25,30.25,16.375,Reference only
+520,Wall-K-EB,2,K-EB,Reference,Kiosk,-63.25,30.25,-63.25,20.0,10.25,Reference only
+521,Wall-K-EB,3,K-EB,Reference,Kiosk,-79.625,20.0,-63.25,20.0,16.375,Reference only
+522,Wall-K-EB,4,K-EB,Reference,Kiosk,-79.625,30.25,-79.625,20.0,10.25,Reference only
+523,Wall-K-GTE,1,K-GTE,Reference,Kiosk,-126.875,1.75,-111.125,1.75,15.75,Reference only
+524,Wall-K-GTE,2,K-GTE,Reference,Kiosk,-111.125,1.75,-111.125,-8.0,9.75,Reference only
+525,Wall-K-GTE,3,K-GTE,Reference,Kiosk,-126.875,-8.0,-111.125,-8.0,15.75,Reference only
+526,Wall-K-GTE,4,K-GTE,Reference,Kiosk,-126.875,1.75,-126.875,-8.0,9.75,Reference only
+527,Wall-K-Wireless,1,K-Wireless,Reference,Kiosk,45.75,19.5,62.25,19.5,16.5,Reference only
+528,Wall-K-Wireless,2,K-Wireless,Reference,Kiosk,62.25,19.5,62.25,9.25,10.25,Reference only
+529,Wall-K-Wireless,3,K-Wireless,Reference,Kiosk,45.75,9.25,62.25,9.25,16.5,Reference only
+530,Wall-K-Wireless,4,K-Wireless,Reference,Kiosk,45.75,19.5,45.75,9.25,10.25,Reference only
+531,Wall-K-TV,1,K-TV,Reference,Kiosk,91.875,19.5,108.375,19.5,16.5,Reference only
+532,Wall-K-TV,2,K-TV,Reference,Kiosk,108.375,19.5,108.375,9.25,10.25,Reference only
+533,Wall-K-TV,3,K-TV,Reference,Kiosk,91.875,9.25,108.375,9.25,16.5,Reference only
+534,Wall-K-TV,4,K-TV,Reference,Kiosk,91.875,19.5,91.875,9.25,10.25,Reference only
+535,Wall-K-GG,1,K-GG,Reference,Kiosk,132.125,4.625,148.75,4.625,16.625,Reference only
+536,Wall-K-GG,2,K-GG,Reference,Kiosk,148.75,4.625,148.75,-5.0,9.625,Reference only
+537,Wall-K-GG,3,K-GG,Reference,Kiosk,132.125,-5.0,148.75,-5.0,16.625,Reference only
+538,Wall-K-GG,4,K-GG,Reference,Kiosk,132.125,4.625,132.125,-5.0,9.625,Reference only

@@ -1,0 +1,17 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/models/model-manifest.json
+  Cache-Control: no-cache, must-revalidate
+
+/models/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=86400
+
+/audio/*.mp3
+  Content-Type: audio/mpeg
+  Cache-Control: public, max-age=86400
+
+/draco/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=604800
