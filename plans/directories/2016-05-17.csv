@@ -1,0 +1,50 @@
+observed_at,source_id,tenant,directory_code,location_status,categories,notes
+2016-05-17,mgmt-20160517,Graziana's,A-7,printed,Food,p04.
+2016-05-17,mgmt-20160517,Factory Shoe Warehouse,A-9,printed,Shoes,p04.
+2016-05-17,mgmt-20160517,Image Shots,A-10,printed,Services; Specialty stores,p05.
+2016-05-17,mgmt-20160517,School Bus Uniforms,A-11,printed,Children's apparel; Specialty stores,p05.
+2016-05-17,mgmt-20160517,Image,A-14,printed,Women's apparel,p05.
+2016-05-17,mgmt-20160517,Express Children's Theatre,A-16,printed,Specialty stores,p04.
+2016-05-17,mgmt-20160517,Utopia 4 U,B-2,printed,Women's apparel,p05.
+2016-05-17,mgmt-20160517,Beauty Things,B-3,printed,Services; Specialty stores,p04.
+2016-05-17,mgmt-20160517,Flame & Sizzle Grill,B-6,printed,Food,p04.
+2016-05-17,mgmt-20160517,Footaction,C-86,printed,Sporting goods & apparel,p04.
+2016-05-17,mgmt-20160517,"Snacks, Smokes & Lottery",C-87,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Cristalina Boutique,D-65,printed,Children's apparel; Men's apparel; Women's apparel; Specialty stores,p04. Men's listing adds (Tuxedos).
+2016-05-17,mgmt-20160517,L'Patricia,D-70,printed,Women's apparel,p05.
+2016-05-17,mgmt-20160517,NW Dollar Plus,D-71,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Jewelry Master,D-72,printed,Jewelry & accessories; Services; Specialty stores,p05.
+2016-05-17,mgmt-20160517,All Shoes $9.99,D-75,printed,Shoes,p04.
+2016-05-17,mgmt-20160517,Champs Sports,D-76,printed,Sporting goods & apparel,p04.
+2016-05-17,mgmt-20160517,Thirsty's,D-78,printed,Food,p05.
+2016-05-17,mgmt-20160517,Bundt Cake-A-Holic,D-79,printed,Food,p06 handwritten addition. Printed under Food on p01.
+2016-05-17,mgmt-20160517,Royal Tea Café,D-81,printed,Food,p05.
+2016-05-17,mgmt-20160517,Cocina Jarritos,D-82,printed,Food,p04. An unnamed Food row also gives D-82.
+2016-05-17,mgmt-20160517,Sesame Hut,D-83,printed,Food,p05.
+2016-05-17,mgmt-20160517,Post Oak Club,E-55,printed,Services,p05.
+2016-05-17,mgmt-20160517,Nails Club,E-58A,printed,Services,p05.
+2016-05-17,mgmt-20160517,Soul 21,E-58B,printed,"Music, electronics & entertainment",p05.
+2016-05-17,mgmt-20160517,National Screening Centers,E-59,printed,Services,p05.
+2016-05-17,mgmt-20160517,NWX Railroad Club,E-62,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Northwest Mall Train Club,F-54,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Hearts Diamonds,G-44,printed,Jewelry & accessories,p04.
+2016-05-17,mgmt-20160517,M & D Fashions,G-46,printed,Women's apparel,p05.
+2016-05-17,mgmt-20160517,VIP Jewelry,G-47,printed,"Gifts, books & toys; Jewelry & accessories; Specialty stores",p06.
+2016-05-17,mgmt-20160517,Southern Apache Museum,G-49,printed,Specialty stores,p05. Both Deportes Rodriguez and Southern Apache Museum are listed at G-49.
+2016-05-17,mgmt-20160517,Deportes Rodriguez,G-49,printed,Sporting goods & apparel; Specialty stores,p04. Both Deportes Rodriguez and Southern Apache Museum are listed at G-49.
+2016-05-17,mgmt-20160517,Caballeros Barber Shop,H-31,printed,Services,p04.
+2016-05-17,mgmt-20160517,Corestaff Services,H-32,printed,Services,p04.
+2016-05-17,mgmt-20160517,Posh Parties & Events,H-34,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Make Up & More,H-35,printed,Services; Specialty stores,p05.
+2016-05-17,mgmt-20160517,New Trends,H-37,printed,Men's apparel,p05.
+2016-05-17,mgmt-20160517,Foot Locker,H-38,printed,Sporting goods & apparel,p04.
+2016-05-17,mgmt-20160517,Mixteco Ballet Folklorico,I-22,printed,"Music, electronics & entertainment",p05.
+2016-05-17,mgmt-20160517,Visible Changes,I-23,printed,Services,p06.
+2016-05-17,mgmt-20160517,Simply Mobile,K-90,printed,"Music, electronics & entertainment; Services; Specialty stores",p05.
+2016-05-17,mgmt-20160517,NW Embroidery,K-92,printed,Specialty stores,p05.
+2016-05-17,mgmt-20160517,Watch Gallery,K-93,printed,Jewelry & accessories,p06.
+2016-05-17,mgmt-20160517,Chapa,,map_label,"Music, electronics & entertainment",p04. Beside A near entrance D.
+2016-05-17,mgmt-20160517,College of Health Care Professions,,map_label,Services,p04. Beside C and D.
+2016-05-17,mgmt-20160517,Houston Granite and Marble Center,,map_label,Services,p04. Beyond Thompson's on the I side.
+2016-05-17,mgmt-20160517,Palais Royal,,map_label,Department stores,p05. Between H and F/G.
+2016-05-17,mgmt-20160517,Thompson's Antique Center of Texas,,map_label,Department stores,p05. Across the end of I and A near entrance D.
