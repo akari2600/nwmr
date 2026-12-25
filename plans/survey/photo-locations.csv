@@ -1,0 +1,217 @@
+photo,status,area,view,plan_x_ft,plan_y_ft,plan_direction,world_east_ft,world_north_ft,azimuth_deg,edited_fields
+001,Confirmed,Macy’s arcade,Directory under barrel vault · blank Macy’s end,286,0,E,219.67,-183.15,129.82,
+002,Confirmed,Entrance B,"Directory close-up · likely Entrance B, facing plan north",262,-153,N,103.25,-285.29,39.82,area x y direction
+003,Confirmed,Macy’s arcade,Cristalina Boutique D-65 · left of sealed anchor,371,0,NE,284.95,-237.58,84.82,
+004,Confirmed,Macy’s arcade,Macy’s closure wall · both side returns,330,2,E,254.74,-209.79,129.82,x y
+005,Confirmed,Macy’s arcade,Vault spring over closure wall,339,-1,E,259.73,-217.86,129.82,x y
+006,Confirmed,Macy’s arcade,Reverse down vault · clock ahead,390,0,W,299.54,-249.75,309.82,
+007,Confirmed,Macy’s arcade,"Payless orange fascia · south row, compare 008",246,6,SE,192.79,-152.92,174.82,x y direction
+008,Confirmed,Macy’s arcade,Directory ahead · Dollar Tree on right,266,-4,E,201.74,-173.41,129.82,x y
+009,Confirmed,Entrance B,Deportes Rodriguez G-49 · corner opposite L Patricia,262,0,SW,201.23,-167.78,264.82,x y direction
+010,Confirmed,Entrance B,Payless direction sign · B junction,264,-12,SW,195.08,-178.28,264.82,x direction
+011,Confirmed,Entrance B,Tilt · tile bands match 146–148,260,-152,E,102.36,-283.24,129.82,x y
+012,Confirmed,Entrance B,Counter beside Tilt · B exit sign,261,-156,SE,100.56,-286.96,174.82,x y
+013,Confirmed,Entrance B,Office side hall · phones and glass management office door,242,-116,W,111.59,-244.07,309.82,x y direction
+014,Confirmed,Entrance B,Deportes left · L Patricia D-70 across gallery,260,-42,N,172.8,-198.76,39.82,
+015,Confirmed,Entrance B,Soul 21 E-58B left · looking down B,260,-20,S,186.89,-181.86,219.82,
+016,Confirmed,Entrance A,Neon restroom and phone sign · side passage near 272,6,171,N,114.11,127.5,39.82,x y direction
+017,Confirmed,Entrance A,Utopia B-2 left · Footaction C-86 right,0,166,N,106.3,127.5,39.82,
+018,Flagged,Other / unresolved,Job bank · location unknown,,,?,,,,area
+019,Flagged,Entrance A,Phone recess · location unverified,20,175,?,,,,
+020,Confirmed,Entrance A,From A toward dining · Utopia B-2 right,0,214,S,137.04,164.36,219.82,
+021,Confirmed,Center court,Stage rail and Food Court marquee,0,-18,N,-11.53,-13.83,39.82,
+022,Confirmed,Entrance C,Phones next to Posh H-34 · east wall,-180,-38,NE,-162.59,86.08,84.82,
+023,Confirmed,Entrance C,Thank-you sign · gallery beyond,-179,-72,N,-183.59,59.33,39.82,
+024,Confirmed,Entrance C,Welcome face · reverse of 023,-179,-54,S,-172.06,73.15,219.82,
+025,Confirmed,Entrance C,Barber frontage H-31 candidate · mannequin case,-179,-117,SE,-212.41,24.76,174.82,
+026,Confirmed,Entrance C,Dark windows and striped transoms · compare 118,-179,-76,NE,-186.15,56.26,84.82,
+027,Confirmed,Entrance C,High ceiling facing back to gallery,-179,-101,N,-202.16,37.05,39.82,
+028,Confirmed,West gallery,Image A-14 right · twin lamp rows toward Penney’s,-176,2,W,-133.9,114.24,309.82,
+029,Confirmed,West gallery,Former Underground Station · corner by Image,-191,0,SE,-146.7,122.31,174.82,x direction
+030,Confirmed,West gallery,Image A-14 · glass corner,-180,0,NW,-138.25,115.27,354.82,x y direction
+031,Confirmed,West gallery,Former GNC right · on approach to fountain,-248,-2,NW,-191.76,157.28,354.82,
+032,Confirmed,West gallery,Woolworth remains right · Antique Center ahead,-315,0,W,-241.94,201.72,309.82,
+033,Confirmed,Entrance D,Brick and stalls left · recessed panels right,-390,41,N,-273.29,281.24,39.82,
+034,Confirmed,Entrance D,D doors · low tiled ceiling,-390,147,N,-205.41,362.65,39.82,
+035,Confirmed,Entrance D,Penney’s brick wall and stalls,-386,95,SW,-235.64,320.15,264.82,
+036,Confirmed,Entrance D,Phone bank on brick near west court,-389,54,SW,-264.19,290.58,264.82,x y direction
+037,Confirmed,West court,Food court banner over gallery · fountain right,-393,33,SE,-280.72,277.01,174.82,x y direction
+038,Confirmed,West court,Mixteco I-22 beyond fountain,-378,18,S,-278.8,255.89,219.82,
+039,Confirmed,West court,Visible Changes I-23 next to Mixteco,-345,5,SW,-261.78,224.77,264.82,x
+040,Confirmed,West court,Community Room · D passage left,-351,0,NW,-269.59,224.77,354.82,x y direction
+041,Confirmed,West court,Thompson’s gate behind fountain,-363,0,W,-278.81,232.46,309.82,
+042,Confirmed,West gallery,Lamp pairs and low ceiling toward C,-342,0,E,-262.68,219.01,129.82,
+043,Confirmed,West gallery,Arched frontage under food court banner · see 037,-342,-5,NW,-265.88,215.17,354.82,
+044,Confirmed,West gallery,Ceiling step into kiosk hall,-174,7,E,-129.16,116.8,129.82,
+045,Confirmed,West gallery,Bath & Body Works · west of School Bus,-167,6,N,-124.42,111.55,39.82,x y
+046,Confirmed,West gallery,Vacant corner alongside School Bus A-11,-120,0,N,-92.17,76.85,39.82,
+047,Confirmed,West gallery,Image Shots A-10 · School Bus left,-76,4,N,-55.81,51.74,39.82,x y direction
+048,Confirmed,West gallery,School Bus Uniforms A-11 · Image Shots right,-109,12,N,-76.03,79.02,39.82,
+049,Confirmed,West gallery,New Trends H-37 and Make Up & More H-35,-84,40,S,-38.9,84.51,219.82,x y
+050,Confirmed,West gallery,Factory Shoe Warehouse A-9,-60,14,N,-37.12,49.18,39.82,
+051,Confirmed,West gallery,North Wing sign toward Antique Center · plan west,-78,10,W,-53.5,57.63,309.82,
+052,Confirmed,West gallery,Spotlight grid · Thirsty’s ahead,-141,9,E,-102.53,97.21,129.82,
+053,Confirmed,West gallery,Foot Locker H-38 · striped fascia,-65,13,S,-41.6,51.61,219.82,
+054,Confirmed,Center court,Palais Royal along south edge,-36,3,SE,-25.73,25.36,174.82,
+055,Confirmed,Center court,Across stage toward Macy’s Wing sign,-29,15,E,-12.67,30.09,129.82,
+056,Confirmed,Center court,Dreyer’s A-8 · checkerboard corner,-9,29,NW,11.66,28.04,354.82,
+057,Confirmed,Center court,Center vault ribs above stage,0,12,UP,7.68,9.22,,
+058,Confirmed,East gallery,M & D G-46 · boutique ad near unit 542,133,20,SE,114.96,-69.81,174.82,x y direction
+059,Confirmed,East gallery,Illuminated ad detail from 058,145,-9,SE,105.61,-99.77,174.82,x direction
+060,Confirmed,East gallery,Low soffit · VIP right and Jewelry Master left,143,4,E,112.39,-88.5,129.82,
+061,Confirmed,East gallery,Journey’s corner toward D-72 and D-71,145,0,NE,111.37,-92.85,84.82,
+062,Confirmed,East gallery,All Shoes D-75 right · kiosk under light grid,171,0,W,131.34,-109.5,309.82,
+063,Confirmed,East gallery,VIP G-47 toward museum and Deportes G-49,166,3,SE,129.42,-104.0,174.82,
+064,Confirmed,East gallery,Hearts G-44 left · center court beyond,142,14,W,118.03,-80.18,309.82,x
+065,Confirmed,East gallery,Champs D-76 · dark angled entry,97,6,NW,78.34,-57.51,354.82,x y direction
+066,Confirmed,Center court,Thirsty’s D-78 · east marquee corner,3,26,NE,18.95,18.05,84.82,
+067,Confirmed,Center court,Leasing display beside Palais Royal,24,19,SE,30.6,-0.78,174.82,
+068,Confirmed,Center court,Leasing display interior · same corner as 067,43,13,S,41.35,-17.55,219.82,
+069,Confirmed,Food court,Lit soffit toward dining · counters on both sides,0,61,N,39.06,46.85,39.82,
+070,Confirmed,Food court,Circular dining skylight,0,120,UP,76.85,92.17,,
+071,Confirmed,Food court,Flame & Sizzle B-6 and former Chick-fil-A,6,120,W,81.45,88.32,309.82,
+072,Confirmed,Food court,Graziana’s A-7 · western passage corner,4,127,SW,84.4,94.98,264.82,
+073,Confirmed,Food court,Former Chick-fil-A seating · lease panel,5,112,NW,75.56,82.82,354.82,
+074,Confirmed,Food court,Cocina Jarritos D-82 and neighboring counter,-5,125,E,76.21,99.21,129.82,
+075,Confirmed,Exterior,Entrance A · pitched canopy and sign masts,0,294,S,188.27,225.81,219.82,
+076,Confirmed,Entrance D,Wayfinding stand · D arrival sequence,-390,127,S,-218.22,347.29,219.82,
+077,Confirmed,West court,Banner above arched shop · same as 037,-384,14,E,-285.97,256.66,129.82,
+078,Confirmed,West court,Twin lamps down gallery,-350,0,E,-268.82,224.13,129.82,
+079,Confirmed,West court,Stripped Visible Changes I-23 · Mixteco right,-356,4,SW,-270.87,231.05,264.82,
+080,Confirmed,West court,Fountain and Thompson’s gate,-358,0,W,-274.97,229.26,309.82,
+081,Confirmed,West court,Community Room · 454 on glass,-368,0,N,-282.65,235.66,39.82,
+082,Confirmed,Center court,Daylight over stage toward marquee,0,-13,N,-8.32,-9.98,39.82,
+083,Confirmed,East gallery,All Shoes left · Hearts right,82,14,E,71.95,-41.76,129.82,
+084,Confirmed,East gallery,Green recess beside boutique ad · compare 058,110,7,SE,88.97,-65.07,174.82,
+085,Confirmed,East gallery,Hearts left · looking back to center,108,13,W,91.28,-59.18,309.82,
+086,Confirmed,East gallery,Sales tables on right · bright vault ahead,146,1,E,112.78,-92.73,129.82,
+087,Confirmed,Macy’s arcade,Daylit vault toward blank anchor wall,275,0,E,211.22,-176.1,129.82,
+088,Confirmed,Macy’s arcade,Payless notice · orange fascia as in 007,309,-9,S,231.57,-204.79,219.82,
+089,Confirmed,Macy’s arcade,Macy’s ad on brick just right of sealed entrance,370,-5,E,280.98,-240.78,129.82,x y direction
+090,Confirmed,Macy’s arcade,Clock and directory · opposite 087,387,0,W,297.24,-247.83,309.82,
+091,Confirmed,Entrance B,Looking down B to daylight · Soul left,260,-11,S,192.65,-174.95,219.82,
+092,Confirmed,Entrance B,Counter by exit · compare 012,260,-127,SE,118.37,-264.04,174.82,
+093,Confirmed,Entrance B,L Patricia D-70 · B junction,274,-4,NW,207.89,-178.54,354.82,
+094,Confirmed,East gallery,Hearts left · All Shoes right,163,1,W,125.83,-103.61,309.82,
+095,Confirmed,East gallery,Former Champs D-76 · interior through gate,76,28,N,76.3,-27.16,39.82,
+096,Confirmed,East gallery,Former Vitamin World · green fascia near court,52,23,SE,54.67,-15.63,174.82,x y direction
+097,Confirmed,Center court,Seating opposite North Wing sign · plan west toward Antique Center,43,15,W,42.63,-16.02,309.82,
+098,Confirmed,Center court,Leasing demonstration shop · compare 068,45,1,S,35.2,-28.05,219.82,
+099,Confirmed,Center court,Palais Royal across tables,0,10,S,6.4,7.68,219.82,
+100,Confirmed,Food court,Red counter by A passage · compare 074,11,109,N,78.25,76.67,39.82,x y direction
+101,Confirmed,Food court,Menu corner by dining room,11,132,S,92.98,94.34,219.82,x y direction
+102,Confirmed,Entrance A,Footaction C-86 interior · center column,10,194,E,131.91,142.6,129.82,
+103,Confirmed,Entrance A,"From A toward dining · restroom neon left, blue wrap right",0,220,S,140.88,168.97,219.82,
+104,Confirmed,Center court,Stripped Thirsty’s D-78 · see 066,0,43,NE,27.54,33.03,84.82,
+105,Confirmed,Food court,Round light and sightline to center vault,0,134,S,85.81,102.92,219.82,
+106,Confirmed,Food court,Round skylight · same axis as 105,0,132,S,84.53,101.38,219.82,direction
+107,Confirmed,Entrance A,Blue leasing wrap on west wall,0,210,S,134.48,161.29,219.82,
+108,Confirmed,Entrance A,Utopia B-2 · 406 on column,0,208,SW,133.2,159.76,264.82,y direction
+109,Confirmed,Entrance A,Former Sam Goody interior through Utopia gate,-9,186,W,112.2,148.62,309.82,
+110,Confirmed,Entrance A,Footaction C-86 · exit beyond,0,167,NE,106.94,128.27,84.82,
+111,Confirmed,Entrance A,Leasing display · 272 on base,0,164,E,105.02,125.96,129.82,
+112,Confirmed,Center court,Stage shadow toward Macy’s Wing sign,-25,15,E,-9.6,27.53,129.82,
+113,Confirmed,West gallery,North Wing sign above kiosk hall,-43,12,W,-25.34,36.75,309.82,
+114,Confirmed,West gallery,Kiosk in front of Factory Shoe A-9,-78,9,NE,-54.15,56.86,84.82,
+115,Confirmed,West gallery,North Wing sign · compare 051,-110,12,W,-76.8,79.66,309.82,
+116,Confirmed,West gallery,Clerestory and kiosk row · Thirsty’s left,-155,9,E,-113.29,106.17,129.82,
+117,Confirmed,West gallery,Image A-14 glass corner · see 030,-183,-8,N,-145.68,111.04,39.82,x y direction
+118,Confirmed,Entrance C,Striped transoms left and doors ahead,-179,-54,S,-172.06,73.15,219.82,
+119,Confirmed,Entrance C,Display case near C exit,-179,-126,S,-218.17,17.85,219.82,
+120,Confirmed,Exterior,Former Macy’s façade · parking lot beyond plan,,,?,,,,
+121,Confirmed,Exterior,Macy’s and college together · east parking lot,,,?,,,,
+122,Confirmed,Exterior,College frontage · compare 188,,,?,,,,
+123,Confirmed,Exterior,Thompson’s exterior · west anchor,,,?,,,,
+124,Confirmed,Exterior,Wider angle of 123 · adjacent wall,,,?,,,,
+125,Confirmed,Entrance D,Bright D exit · stalls along Penney’s wall,-390,52,N,-266.24,289.69,39.82,
+126,Confirmed,West gallery,Rectangular light wells over twin lamp rows,-336,0,E,-258.07,215.17,129.82,
+127,Confirmed,West gallery,Old Navy / Melrose interior · exposed trusses,-276,-15,S,-221.59,165.22,219.82,
+128,Confirmed,West gallery,Shuttered strip under light well · compare 031,-235,-11,NW,-187.54,142.04,354.82,x y direction
+129,Confirmed,West gallery,Image A-14 being cleared,-208,-3,N,-161.68,130.89,39.82,
+130,Confirmed,West gallery,Watch Gallery K-93 · center ahead,-152,10,E,-110.34,105.02,129.82,
+131,Confirmed,East gallery,Hearts G-44 dark on right,84,13,E,72.84,-43.81,129.82,
+132,Confirmed,East gallery,Display case left · sale tables right,117,10,E,96.27,-67.24,129.82,
+133,Confirmed,East gallery,"Apache Museum · neon arches, G-41 and G-49 conflict",190,-15,S,136.33,-133.19,219.82,
+134,Confirmed,Entrance B,DNA lettering left · Deportes across B,268,-5,W,202.64,-175.46,309.82,
+135,Confirmed,Entrance B,National Screening E-59 interior · compare 152,270,-23,E,192.65,-190.57,129.82,
+136,Confirmed,Macy’s arcade,Vacant south row toward Payless,320,-1,SW,245.14,-205.69,264.82,x y direction
+137,Confirmed,Macy’s arcade,Former Payless · same orange band as 088,350,5,SW,272.02,-220.29,264.82,x y direction
+138,Confirmed,Macy’s arcade,"Former Dollar Tree · long column line, compare 008",357,-2,S,272.92,-230.15,219.82,x y
+139,Confirmed,Macy’s arcade,Unknown narrow interior · paired with 140,384,-7,S,290.45,-251.28,219.82,x y
+140,Confirmed,Macy’s arcade,Wood surround near anchor · side inferred from sequence,389,18,S,310.3,-235.28,219.82,x y
+141,Confirmed,Macy’s arcade,Empty directory under clock end of vault,380,0,W,291.86,-243.34,309.82,
+142,Confirmed,Macy’s arcade,Clock over stripped directory · detail,341,0,W,261.91,-218.37,309.82,
+143,Confirmed,Macy’s arcade,Deep vacant bay · tentative north side of arcade,285,27,N,236.19,-161.77,39.82,x y
+144,Confirmed,Macy’s arcade,Glazed row by L Patricia · compare 145,340,0,NW,261.14,-217.73,354.82,
+145,Confirmed,Macy’s arcade,L Patricia D-70 and adjacent glazing,307,0,NW,235.79,-196.6,354.82,
+146,Confirmed,Entrance B,Tilt tile bands toward B doors,261,-83,SE,147.31,-230.89,174.82,
+147,Confirmed,Entrance B,Recessed counter interior adjoining Tilt,264,-106,W,134.89,-250.47,309.82,x y direction
+148,Confirmed,Entrance B,Counter opening and tile edge of Tilt,258,-84,E,144.37,-229.73,129.82,
+149,Confirmed,Entrance B,Nails Club E-58A lettering on glass,260,-108,E,130.53,-249.45,129.82,x y
+150,Confirmed,Entrance B,Soul 21 E-58B · pink walls,257,-84,E,143.6,-229.09,129.82,x y
+151,Confirmed,Entrance B,Soul 21 and Nails Club · exit right,252,-72,SE,147.44,-216.68,174.82,x y
+152,Confirmed,Entrance B,National Screening E-59 lights on · L Patricia beyond,258,-29,NE,179.59,-187.49,84.82,
+153,Confirmed,East gallery,Jewelry Master D-72 and NW Dollar D-71,194,19,SW,161.17,-109.64,264.82,x y direction
+154,Confirmed,East gallery,Former Journey’s · dark angled interior,152,26,N,133.39,-77.37,39.82,
+155,Confirmed,East gallery,Case left · long view back to center,148,4,W,116.23,-91.7,309.82,
+156,Flagged,East gallery,Former Claire’s · bay unknown,,,?,,,,
+157,Confirmed,East gallery,Dark narrow interior · near 156 in sequence,128,17,S,109.2,-68.91,219.82,x y direction
+158,Confirmed,East gallery,Multicolor Journey’s corner toward Jewelry Master,126,5,NE,99.98,-76.85,84.82,
+159,Confirmed,East gallery,All Shoes D-75 · empty sign frame,114,8,N,92.68,-66.86,39.82,
+160,Confirmed,East gallery,Former Waldenbooks D-75 · rear shelving,114,28,N,105.49,-51.5,39.82,
+161,Confirmed,East gallery,D-75 shelf detail,114,28,NE,105.49,-51.5,84.82,
+162,Confirmed,East gallery,D-75 reverse side of sales floor,114,28,NW,105.49,-51.5,354.82,
+163,Confirmed,East gallery,D-75 oblique frontage · same frame as 159,109,13,NE,92.04,-59.82,84.82,x y direction
+164,Confirmed,Food court,Dark passage with tables toward A doors,0,128,N,81.97,98.31,39.82,
+165,Confirmed,Food court,Former Chick-fil-A · seating and leasing wrap,3,117,NW,77.23,87.94,354.82,
+166,Confirmed,Food court,Flame & Sizzle B-6 sign gone,4,126,W,83.76,94.21,309.82,
+167,Confirmed,Food court,Marquee passage to sunlit center,0,113,S,72.36,86.79,219.82,
+168,Confirmed,Center court,Dreyer’s A-8 corner,-4,39,NW,21.9,32.52,354.82,
+169,Confirmed,Center court,Dreyer’s interior · pink menu wall,-11,53,NW,25.49,47.75,354.82,
+170,Confirmed,Center court,Vault and Macy’s Wing sign across stage,-28,6,E,-17.66,22.54,129.82,
+171,Confirmed,West gallery,Factory Shoe Warehouse A-9 interior,-60,44,N,-17.91,72.22,39.82,
+172,Confirmed,West gallery,Factory Shoe A-9 frontage,-66,16,N,-40.45,54.55,39.82,
+173,Confirmed,West gallery,Image Shots A-10 beside Factory Shoe,-79,19,NW,-48.51,65.18,354.82,
+174,Confirmed,West gallery,Foot Locker H-38 behind kiosk,-64,15,S,-39.55,52.51,219.82,
+175,Confirmed,West gallery,Bath & Body Works interior · see 045,-174,34,N,-111.87,137.54,39.82,x y
+176,Confirmed,West gallery,Bath & Body Works shutter,-173,27,N,-115.58,131.52,39.82,x y
+177,Confirmed,West gallery,Image A-14 · curved floor and columns,-209,15,N,-150.92,145.36,39.82,
+178,Confirmed,West court,Antique Center left · fountain and Community Room,-374,-17,N,-298.14,226.44,39.82,
+179,Confirmed,West court,Mixteco Ballet I-22 · former Kay Bee,-378,0,S,-290.33,242.06,219.82,
+180,Confirmed,West court,Mixteco I-22 interior,-378,-26,S,-306.98,222.09,219.82,
+181,Confirmed,West court,Visible Changes I-23 dark glass,-358,-2,S,-276.25,227.72,219.82,x y direction
+182,Confirmed,West court,Visible Changes mirrored interior,-358,-25,S,-290.97,210.05,219.82,
+183,Confirmed,West court,Salon counter and ceiling tracks,-358,-25,S,-290.97,210.05,219.82,
+184,Confirmed,Entrance C,Directory close-up · C per caption,-179,-138,?,-225.85,8.64,,
+185,Confirmed,West court,Running fountain below Thompson’s gate,-373,-10,W,-292.89,231.18,309.82,
+186,Confirmed,Entrance C,C corridor ceiling step · compare 118,-179,-33,S,-158.62,89.28,219.82,
+187,Confirmed,Exterior,Foley’s exterior F handles · exact door unresolved,,,?,,,,
+188,Confirmed,Exterior,College corner by Macy’s · compare 122,,,?,,,,
+189,Confirmed,Exterior,Likely B · college sequence and moving truck,260,-238,N,47.29,-349.3,39.82,
+190,Confirmed,Exterior,Boarded C · flat portal unlike A canopy,-179,-206,N,-269.4,-43.59,39.82,
+191,Flagged,Antique Center,Watch Gallery kiosk · position unverified,,,?,,,,
+192,Flagged,Antique Center,Second kiosk · position unverified,,,?,,,,
+193,Flagged,Antique Center,Kiosk counter detail · position unverified,,,?,,,,
+194,Confirmed,Antique Center,Kiosk cabinet detail · see 192,,,?,,,,
+195,Confirmed,Center court,Through Palais Royal toward Food Court marquee,0,-26,N,-16.65,-19.97,39.82,
+196,Confirmed,Antique Center,Former Penney’s sales floor · ceiling grid,,,?,,,,
+197,Confirmed,Antique Center,Long aisle · same visit as 196,,,?,,,,
+198,Confirmed,Antique Center,Former Penney’s salon · dark header,,,?,,,,
+199,Confirmed,Antique Center,Furniture near former salon,,,?,,,,
+200,Confirmed,Antique Center,Furniture display · green wall trim,,,?,,,,
+201,Confirmed,Antique Center,Carpeted doors · interior room unknown,,,?,,,,
+202,Confirmed,Antique Center,Yellow mall entrance visible at right,,,?,,,,
+203,Confirmed,Antique Center,Main aisle under suspended ceiling,,,?,,,,
+204,Confirmed,Antique Center,Figures against perimeter wall,,,?,,,,
+205,Confirmed,Antique Center,Men’s room doorway · restroom sign,,,?,,,,
+206,Confirmed,Antique Center,Foley’s plate detail · no spatial cues,,,?,,,,
+207,Confirmed,Antique Center,Astrodome chairs · no fixed landmark,,,?,,,,
+208,Confirmed,Antique Center,Sears catalog detail · no fixed landmark,,,?,,,,
+209,Confirmed,Antique Center,Booth near perimeter wall,,,?,,,,
+210,Confirmed,Antique Center,Sealed mall gate from inside Penney’s,,,E,,,,
+211,Confirmed,Antique Center,Corner with stepped ceiling and trim,,,?,,,,
+212,Confirmed,Antique Center,Facing mall gate · escalator enclosure right,,,E,,,,
+213,Confirmed,Antique Center,Yellow escalator enclosure behind checkouts,,,?,,,,
+214,Confirmed,Antique Center,Aisle A sign above racks · inside anchor,,,?,,,,
+215,Confirmed,Exterior,"Boarded A · pitched canopy, compare 075",35,320,SW,231.8,223.37,264.82,
+216,Confirmed,Exterior,D exterior · Chapa on left,-390,275,S,-123.44,460.96,219.82,

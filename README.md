@@ -6,6 +6,8 @@ The model combines a traced leasing plan with measurements recovered from interi
 
 [![Vector floor plan of Northwest Mall, with JCPenney at the west end and Foley’s at the east end](plans/Northwest-Plan.svg)](plans/Northwest-Plan.svg)
 
+The [tenant history](plans/directories/) includes numbered maps and searchable listings from the 17 May 2016 management office printout and the 10 March 2017 directory photograph.
+
 ## Explore
 
 Install Git LFS and Blender 5.3. The walkthrough also needs Node.js and npm. The reference build used Blender 5.3.1 and Node.js 24 on macOS.
