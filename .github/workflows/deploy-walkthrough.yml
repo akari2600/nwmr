@@ -56,9 +56,25 @@ jobs:
         run: |
           BLENDER_DIR="$HOME/.local/opt/blender-${BLENDER_VERSION}"
           if [ ! -x "$BLENDER_DIR/blender" ]; then
-            TARBALL_URL="https://download.blender.org/release/Blender${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+            TARBALL="Blender${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
             TMP_TAR="$(mktemp /tmp/blender-${BLENDER_VERSION}-XXXXXX.tar.xz)"
-            curl -fsSL "$TARBALL_URL" -o "$TMP_TAR"
+            DOWNLOADED=0
+            for BASE in \
+              "https://mirrors.ocf.berkeley.edu/blender/release" \
+              "https://mirror.clarkson.edu/blender/release" \
+              "https://ftp.nluug.nl/pub/graphics/blender/release" \
+              "https://ftp.halifax.rwth-aachen.de/blender/release" \
+              "https://download.blender.org/release"; do
+              echo "Trying ${BASE}/${TARBALL}..."
+              if curl -fsSL --retry 2 "${BASE}/${TARBALL}" -o "$TMP_TAR"; then
+                DOWNLOADED=1
+                break
+              fi
+            done
+            if [ "$DOWNLOADED" -ne 1 ]; then
+              echo "Failed to download Blender ${BLENDER_VERSION} from all mirrors." >&2
+              exit 1
+            fi
             rm -rf "$BLENDER_DIR"
             mkdir -p "$BLENDER_DIR"
             tar -xJf "$TMP_TAR" --strip-components=1 -C "$BLENDER_DIR"
