@@ -130,3 +130,6 @@ for font in list(b.data.fonts):
  if font.filepath.startswith('/System/Library/Fonts/') and not any(q.type=='FONT' and font in (q.data.font,q.data.font_bold,q.data.font_italic,q.data.font_bold_italic) for q in b.data.objects):
   b.data.fonts.remove(font,do_unlink=True)
 module('views')
+module('site')
+if not draft:
+ b.ops.wm.save_as_mainfile(filepath=str(OUT/'Northwest Mall.blend'),compress=True)

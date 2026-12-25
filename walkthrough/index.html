@@ -8,6 +8,10 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Northwest Mall — Photorealistic Walkthrough</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181c'/%3E%3Cpolygon points='16,4 28,16 16,28 4,16' fill='%23d4a359'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -106,7 +110,8 @@
                   <span id="clock-time" class="clock-time">10:30 AM</span>
                   <span id="phase-badge" class="phase-badge">Late Morning</span>
                 </div>
-                <div id="sun-meta" class="sun-meta">Sun +56° • Crisp Direct Sun</div>
+                <div id="sun-meta" class="sun-meta">Sun +56° S • Crisp Direct Sun</div>
+                <div id="moon-meta" class="moon-meta">🌕 Moon • Houston Sky</div>
               </div>
             </div>
 
@@ -117,6 +122,27 @@
                 <button data-speed="4" class="seg-btn">4×</button>
                 <button data-speed="15" class="seg-btn">15×</button>
               </div>
+            </div>
+          </div>
+
+          <div class="date-row" aria-label="Astronomical Date (1968–2100)">
+            <label class="date-label" for="date-picker">Date</label>
+            <input
+              id="date-picker"
+              class="date-input"
+              type="date"
+              min="1968-01-01"
+              max="2100-12-31"
+              value="1968-10-24"
+              aria-label="Astronomical Date (1968 to 2100)"
+            />
+            <div class="date-presets" id="date-presets">
+              <button data-date="1968-10-24" class="date-chip" title="Northwest Mall Opening Day (Oct 24, 1968)">Open '68</button>
+              <button data-date="1985-06-21" class="date-chip" title="Summer Solstice (Jun 21, 1985)">Summer</button>
+              <button data-date="1985-12-21" class="date-chip" title="Winter Solstice (Dec 21, 1985)">Winter</button>
+              <button data-date="2017-03-31" class="date-chip" title="Mall Interior Closing Day (Mar 31, 2017)">Close '17</button>
+              <button data-date="2024-04-08" data-hour="13.67" class="date-chip" title="Apr 8, 2024 Solar Eclipse over Houston">Eclipse '24</button>
+              <button data-date="today" class="date-chip" title="Today in Houston">Today</button>
             </div>
           </div>
 
@@ -219,7 +245,7 @@
           <div class="ctrl-item"><kbd>Space</kbd><span>Ascend (Fly) / Jump (Walk)</span></div>
           <div class="ctrl-item"><kbd>C / Ctrl</kbd><span>Descend (Fly) / Crouch (Walk)</span></div>
           <div class="ctrl-item"><kbd>F</kbd><span>Toggle Free-Fly vs Grounded Walk</span></div>
-          <div class="ctrl-item"><kbd>1 – 6</kbd><span>Jump to architectural viewpoints</span></div>
+          <div class="ctrl-item"><kbd>1 – 9</kbd><span>Jump to architectural & site viewpoints</span></div>
           <div class="ctrl-item"><kbd>P</kbd><span>Play / Pause day-night cycle</span></div>
           <div class="ctrl-item"><kbd>[ / ]</kbd><span>Step time backward / forward</span></div>
           <div class="ctrl-item" id="music-shortcut"><kbd>M</kbd><span>Mute / Unmute Atmosphere</span></div>
