@@ -15,6 +15,12 @@ The earlier model’s roof deck was at 28 ft, with the glass starting another 0.
 
 Varying the assumed cornice setback from 0 to 4 ft moves the free solution from about 47.2 down to 44.5 ft at the crown. This is a sensitivity check, not a confidence interval. Camera stabilization, plan-to-wall offsets, obscured feet and handmade pixel picks all affect the result. Re-centering the fitted opening on the earlier model registers the reconstruction by about 1.9 ft in X and half a foot in Y. The uniform glass uses the common clear material from the exterior study. Its dark appearance here comes from the evening environment.
 
+### Food court marquee
+
+The front photograph fixes the spacing and outlines of THE FOOD COURT and the positions of the lavender squares. The top course has 23 squares on a roughly 9-inch pitch. The oblique view at 1.4 seconds and the close pass at 11.5 seconds show the depth of the orange returns, the much thinner plaques and the gap behind the pale yellow tube. Two lengths of tubing turn back to the wall at the center. The lower line is a cast shadow.
+
+The [marquee generator](../scripts/court/marquee.py) scales the drawing to the 19.75 ft opening. It uses about 15 inches of cap height, 3½ inches of letter depth and ½ inch of plaque thickness. These dimensions, the satin and painted finishes and the concealed mounts are visual estimates. The lettering is mesh geometry and needs no installed font.
+
 ### Limits of the record
 
 The approach, footings of the barriers, lighting trusses and the north marquee are well represented in the video. The paired stair runs, depth of the dry basins, planting, east-side furniture, reverse camera poses and most small fixtures are inferred. The back of the stage and parts of Palais Royal appear briefly or in reflection. The store displays beyond the gate, deeper concourse bays and distant lights provide context. Fine lettering, finishes, concealed construction and the loose cable path are approximations. No people are modeled.
