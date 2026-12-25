@@ -11,6 +11,7 @@
 !/walkthrough/
 !/vrchat/
 !/docs/
+!/.agents/
 
 # Publish only the reviewed models, never backups or working copies.
 *.blend
