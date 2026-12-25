@@ -778,12 +778,18 @@ export function upgradeMallMaterials(
         applyPbrSet(std, westInfillSet, 0.6, 0.0, 0.95, 0.82);
       } else if (name === 'Walkways') {
         applyPbrSet(std, walkwaySet, 0.55, 0.0, 0.95, 0.82);
+        std.polygonOffset = true;
+        std.polygonOffsetFactor = -2;
+        std.polygonOffsetUnits = -2;
       } else if (name === 'Ballasted roof') {
         applyPbrSet(std, gravelSet, 0.9, 0.0, 1.0, 0.72);
       } else if (name === 'Roof repairs') {
         applyPbrSet(std, repairSet, 0.55, 0.0, 1.0, 0.78);
       } else if (name === 'Matte site') {
         applyPbrSet(std, siteAsphaltSet, 0.65, 0.0, 1.0, 0.68);
+        std.polygonOffset = true;
+        std.polygonOffsetFactor = 4;
+        std.polygonOffsetUnits = 4;
       } else if (name === 'Ivory folded metal') {
         applyPbrSet(std, ivoryMetalSet, 0.65, 0.24, 1.0, 1.15);
       } else if (name === 'Silver caps') {
@@ -849,6 +855,27 @@ export function upgradeMallMaterials(
         std.envMapIntensity = 1.45;
       } else {
         std.envMapIntensity = 0.92;
+      }
+
+      // Layer True-North site ground surfaces (roadways, parking, curbs, stripes) cleanly above Matte site at high altitudes
+      if (low.startsWith('site /')) {
+        std.polygonOffset = true;
+        if (low.includes('stripe')) {
+          std.polygonOffsetFactor = -4;
+          std.polygonOffsetUnits = -4;
+        } else if (low.includes('curb')) {
+          std.polygonOffsetFactor = -3;
+          std.polygonOffsetUnits = -3;
+        } else if (low.includes('parking')) {
+          std.polygonOffsetFactor = -1;
+          std.polygonOffsetUnits = -1;
+        } else if (low.includes('rail')) {
+          std.polygonOffsetFactor = -1;
+          std.polygonOffsetUnits = -1;
+        } else if (low.includes('roadway')) {
+          std.polygonOffsetFactor = 1;
+          std.polygonOffsetUnits = 1;
+        }
       }
 
       // 5. Calibrate Emissive Architectural Fixtures & Lit Signage (DoubleSide so recessed ceiling cans always glow down cleanly!)

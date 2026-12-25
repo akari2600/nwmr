@@ -31,35 +31,35 @@ export const VIEWPOINTS: Viewpoint[] = [
   {
     id: 'food-court',
     label: 'Food Court',
-    subtitle: 'North Dining Room • Circular Rotunda Skylight',
+    subtitle: 'Northeast Dining Room • Circular Rotunda Skylight',
     position: [-1.26, 1.52, -31.15],
     lookAt: [0.84, 3.85, -38.53],
   },
   {
     id: 'entrance-a',
     label: 'Entrance A',
-    subtitle: 'North Food Court Portal • Trees & Canopy',
+    subtitle: 'Northeast Food Court Portal • Trees & Canopy',
     position: [-8.43, 1.58, -89.92],
     lookAt: [0.15, 3.99, -75.9],
   },
   {
     id: 'entrance-b',
     label: 'Entrance B',
-    subtitle: 'Southeast Portal • Directory & Concourse',
+    subtitle: 'South Concourse Portal • Directory & Gallery',
     position: [77.57, 1.45, 67.06],
     lookAt: [79.4, 3.17, 55.47],
   },
   {
     id: 'foleys-walk',
     label: "Foley's Walk",
-    subtitle: 'East Arcade • 136 ft Vaulted Colonnade',
+    subtitle: 'Southeast Arcade • 136 ft Vaulted Colonnade',
     position: [74.5, 1.95, 0.3],
     lookAt: [110.0, 4.2, 0.3],
   },
   {
     id: 'south-plaza',
     label: 'Palais Royal',
-    subtitle: 'South Plaza Exterior • Ground Level',
+    subtitle: 'Southwest Plaza • Facing Hempstead Rd',
     position: [-24, 1.72, 92],
     lookAt: [0, 7.2, 16],
   },
@@ -71,6 +71,34 @@ export const VIEWPOINTS: Viewpoint[] = [
     lookAt: [0, 11.2, -4.6],
   },
 ];
+
+export function rotatePlanToWorld(
+  p: [number, number, number],
+  bearingDeg: number,
+): [number, number, number] {
+  if (Math.abs(bearingDeg) < 1e-6) return [p[0], p[1], p[2]];
+  const rad = THREE.MathUtils.degToRad(bearingDeg);
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c];
+}
+
+export function getRotatedViewpoints(bearingDeg: number): Viewpoint[] {
+  const rotated = VIEWPOINTS.map((vp) => ({
+    ...vp,
+    position: rotatePlanToWorld(vp.position, bearingDeg),
+    lookAt: rotatePlanToWorld(vp.lookAt, bearingDeg),
+  }));
+  rotated.push({
+    id: 'site-overview',
+    label: 'Site Plot',
+    subtitle: '9500 Hempstead Rd • True North Up (W 18th St, I-610 & Hempstead Rd)',
+    position: [0, 390, 410],
+    lookAt: [0, 0, -15],
+    flyMode: true,
+  });
+  return rotated;
+}
 
 export class FPSController {
   public readonly camera: THREE.PerspectiveCamera;

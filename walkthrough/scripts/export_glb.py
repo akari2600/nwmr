@@ -548,6 +548,7 @@ def main():
 
     scale_len = bpy.context.scene.unit_settings.scale_length
     to_meters = scale_len if scale_len and scale_len > 0 else 1.0
+    mall_bearing_deg = float(bpy.context.scene.get("MallBearingDeg", 0.0))
     clustered_lights = extract_architectural_lights(to_meters)
 
     hidden = collect_hidden_objects()
@@ -604,6 +605,7 @@ def main():
         "sizeBytes": size_bytes,
         "dracoCompressed": not args.no_draco,
         "hasInteriorCourt": has_interior_court,
+        "mallBearingDeg": round(mall_bearing_deg, 4),
     }
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
 

@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import type { UpgradedMaterials } from './materials';
+import {
+  clampDateIso,
+  computeHoustonSkyEphemeris,
+  formatCompassBearing,
+  NORTHWEST_MALL_LAT,
+  type SkyEphemeris,
+} from './astronomy';
 
 export interface MallLightCluster {
   pos: [number, number, number];
@@ -11,10 +18,20 @@ export interface MallLightCluster {
 }
 
 export interface DayNightState {
+  dateIso: string;
+  tzLabel: 'CST' | 'CDT';
   hour: number; // 0..24
   paused: boolean;
   speed: number; // multiplier
   sunElevationDeg: number;
+  sunAzimuthDeg: number;
+  sunCompass: string;
+  moonElevationDeg: number;
+  moonAzimuthDeg: number;
+  moonCompass: string;
+  moonIllumination: number;
+  moonPhaseName: string;
+  moonPhaseIcon: string;
   phaseLabel: string;
   skyDescription: string;
 }
@@ -30,6 +47,14 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
+}
+
+function todayDateIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return clampDateIso(`${y}-${m}-${d}`);
 }
 
 const NIGHT_DOME_VERT = /* glsl */ `
@@ -68,9 +93,11 @@ const STAR_VERT = /* glsl */ `
   uniform float uOpacity;
   varying float vAlpha;
   void main() {
+    vec3 rotPos = mat3(modelMatrix) * position;
+    float horizFade = smoothstep(40.0, 520.0, rotPos.y);
     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
     float twinkle = 0.72 + 0.28 * sin(uTime * 1.8 + aPhase * 6.2831);
-    vAlpha = uOpacity * twinkle;
+    vAlpha = uOpacity * twinkle * horizFade;
     gl_PointSize = aSize * (280.0 / max(80.0, -mvPos.z));
     gl_Position = projectionMatrix * mvPos;
   }
@@ -79,11 +106,64 @@ const STAR_VERT = /* glsl */ `
 const STAR_FRAG = /* glsl */ `
   varying float vAlpha;
   void main() {
+    if (vAlpha <= 0.005) discard;
     vec2 p = gl_PointCoord - vec2(0.5);
     float d = length(p);
     if (d > 0.5) discard;
     float core = smoothstep(0.5, 0.05, d);
     gl_FragColor = vec4(0.92, 0.95, 1.0, core * vAlpha);
+  }
+`;
+
+const MOON_VERT = /* glsl */ `
+  varying vec3 vWorldNormal;
+  varying vec3 vLocalPos;
+  void main() {
+    vLocalPos = normalize(position);
+    vWorldNormal = normalize(mat3(modelMatrix) * normal);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const MOON_FRAG = /* glsl */ `
+  uniform vec3 uSunDir;
+  uniform float uDayFactor;
+  uniform float uOpacity;
+  varying vec3 vWorldNormal;
+  varying vec3 vLocalPos;
+
+  float mHash(vec3 p) {
+    p = fract(p * 0.3183099 + 0.1);
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+  }
+
+  float mNoise(vec3 x) {
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(mix(mHash(i + vec3(0,0,0)), mHash(i + vec3(1,0,0)), f.x),
+          mix(mHash(i + vec3(0,1,0)), mHash(i + vec3(1,1,0)), f.x), f.y),
+      mix(mix(mHash(i + vec3(0,0,1)), mHash(i + vec3(1,0,1)), f.x),
+          mix(mHash(i + vec3(0,1,1)), mHash(i + vec3(1,1,1)), f.x), f.y),
+      f.z
+    );
+  }
+
+  void main() {
+    vec3 n = normalize(vWorldNormal);
+    float ndl = dot(n, normalize(uSunDir));
+    // Soft lunar regolith terminator (Oren-Nayar / Lommel-Seeliger-like flat disc brightness)
+    float lit = smoothstep(-0.04, 0.08, ndl) * (0.72 + 0.28 * pow(max(ndl, 0.0), 0.35));
+    float maria = 0.65 * mNoise(vLocalPos * 3.4) + 0.35 * mNoise(vLocalPos * 7.8);
+    vec3 albedo = mix(vec3(0.58, 0.61, 0.66), vec3(0.95, 0.96, 0.99), smoothstep(0.28, 0.72, maria));
+    float earthshine = 0.035 * (1.0 - uDayFactor);
+    vec3 col = albedo * (lit + earthshine);
+    // In bright daytime, only the sunlit crescent/gibbous part stands out against the blue sky
+    float alpha = uOpacity * mix(1.0, clamp(lit * 1.15, 0.0, 1.0), uDayFactor * 0.95);
+    if (alpha < 0.01) discard;
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -217,6 +297,7 @@ export class DayNightSystem {
   private readonly stars: THREE.Points;
   private readonly starMat: THREE.ShaderMaterial;
   private readonly moonMesh: THREE.Mesh;
+  private readonly moonMat: THREE.ShaderMaterial;
   private readonly moonGlow: THREE.Sprite;
   private readonly fog: THREE.FogExp2;
 
@@ -254,6 +335,8 @@ export class DayNightSystem {
   private currentShadowHalfExtent = 95;
   private readonly lastCamForward = new THREE.Vector3(0, 0, -1);
 
+  public dateIso: string = todayDateIso();
+  private ephemeris: SkyEphemeris = computeHoustonSkyEphemeris(this.dateIso, 10.5);
   private readonly sunDir = new THREE.Vector3();
   private readonly moonDir = new THREE.Vector3();
   private elapsedSec = 0;
@@ -271,6 +354,8 @@ export class DayNightSystem {
   private readonly cFogNight = new THREE.Color(0x070d1a);
   private readonly tmpColor = new THREE.Color();
   private readonly tmpColor2 = new THREE.Color();
+  private readonly bearingCos: number;
+  private readonly bearingSin: number;
 
   constructor(
     scene: THREE.Scene,
@@ -278,11 +363,19 @@ export class DayNightSystem {
     materials: UpgradedMaterials,
     blenderLights: MallLightCluster[] = [],
     isTouchDevice = false,
+    mallBearingDeg = 0,
+    initialDateIso?: string,
   ) {
     this.scene = scene;
     this.renderer = renderer;
     this.materials = materials;
     this.isTouchDevice = isTouchDevice;
+    if (initialDateIso) {
+      this.dateIso = clampDateIso(initialDateIso);
+    }
+    const bearingRad = THREE.MathUtils.degToRad(mallBearingDeg);
+    this.bearingCos = Math.cos(bearingRad);
+    this.bearingSin = Math.sin(bearingRad);
 
     // Physical atmospheric sky dome with volumetric-style clouds
     this.sky = this.createCalibratedSky(6000);
@@ -307,17 +400,28 @@ export class DayNightSystem {
     this.nightDome.userData.skipGtao = true;
     this.scene.add(this.nightDome);
 
-    // Starfield
+    // Starfield (full celestial sphere rotated by Houston latitude & Local Sidereal Time)
     const { points, mat } = this.createStarfield();
     this.stars = points;
     this.stars.userData.skipGtao = true;
     this.starMat = mat;
     this.scene.add(this.stars);
 
-    // Moon disc + subtle halo
-    const moonGeo = new THREE.SphereGeometry(58, 24, 24);
-    const moonMat = new THREE.MeshBasicMaterial({ color: 0xeaf2ff, fog: false });
-    this.moonMesh = new THREE.Mesh(moonGeo, moonMat);
+    // Physically lit lunar sphere (renders true waxing/waning phase from solar direction) + subtle halo
+    const moonGeo = new THREE.SphereGeometry(62, 32, 24);
+    this.moonMat = new THREE.ShaderMaterial({
+      vertexShader: MOON_VERT,
+      fragmentShader: MOON_FRAG,
+      uniforms: {
+        uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+        uDayFactor: { value: 0.0 },
+        uOpacity: { value: 1.0 },
+      },
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    });
+    this.moonMesh = new THREE.Mesh(moonGeo, this.moonMat);
     this.moonMesh.userData.skipGtao = true;
     this.scene.add(this.moonMesh);
 
@@ -472,7 +576,7 @@ export class DayNightSystem {
   }
 
   private createStarfield(): { points: THREE.Points; mat: THREE.ShaderMaterial } {
-    const count = 1400;
+    const count = 2400;
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
     const phases = new Float32Array(count);
@@ -487,7 +591,7 @@ export class DayNightSystem {
       const u = rand();
       const v = rand();
       const theta = u * Math.PI * 2;
-      const phi = Math.acos(lerp(0.05, 1.0, v));
+      const phi = Math.acos(lerp(-1.0, 1.0, v));
       const r = 4600;
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = r * Math.cos(phi);
@@ -589,8 +693,10 @@ export class DayNightSystem {
       { pos: [-145.4, 5.5, -67.5], color: 0xffca88, power: 115, distance: 34 },
     ];
     for (const s of exteriorSpecs) {
+      const wx = s.pos[0] * this.bearingCos - s.pos[2] * this.bearingSin;
+      const wz = s.pos[0] * this.bearingSin + s.pos[2] * this.bearingCos;
       this.clusters.push({
-        pos: new THREE.Vector3(s.pos[0], s.pos[1], s.pos[2]),
+        pos: new THREE.Vector3(wx, s.pos[1], wz),
         color: new THREE.Color(s.color),
         basePower: s.power,
         distance: s.distance,
@@ -618,9 +724,10 @@ export class DayNightSystem {
    * Computes smooth [interiorFactor, skylightOpenness] in [0..1] from world camera coordinates (meters).
    */
   private sampleSpatialZone(pos: THREE.Vector3): { interior: number; skylight: number } {
-    const x = pos.x;
+    // Inverse-rotate world coordinates back into axis-aligned mall plan space
+    const x = pos.x * this.bearingCos + pos.z * this.bearingSin;
     const y = pos.y;
-    const z = pos.z;
+    const z = -pos.x * this.bearingSin + pos.z * this.bearingCos;
 
     if (y < -1.0 || y > 14.5) {
       return { interior: 0, skylight: 0 };
@@ -678,7 +785,8 @@ export class DayNightSystem {
         mult = archPower * 0.22;
       } else if (cl.zone === 'porch') {
         // Entrance A/B/C porch & gallery lights: gentle in bright daylight (avoids white canopy glare), rich warm at dusk/night!
-        const isOutsidePorch = cl.pos.z < -73.0 || cl.pos.z > 54.5;
+        const localZ = -cl.pos.x * this.bearingSin + cl.pos.z * this.bearingCos;
+        const isOutsidePorch = localZ < -73.0 || localZ > 54.5;
         mult = isOutsidePorch ? lerp(0.18, 0.85, archPower) : lerp(0.55, 0.95, archPower);
       } else if (cl.isCoolSkyFill) {
         // Subtle daylight skylight bounce under Center Court & Rotunda
@@ -737,6 +845,15 @@ export class DayNightSystem {
       slot.currentIntensity = Math.min(slot.currentIntensity, next.intensity * 0.35);
       usedSlots.add(s);
     }
+  }
+
+  public setDate(dateIso: string, forceEnvUpdate = true): void {
+    this.dateIso = clampDateIso(dateIso);
+    this.applySolarState(forceEnvUpdate);
+  }
+
+  public getDate(): string {
+    return this.dateIso;
   }
 
   public setHour(hour: number, forceEnvUpdate = false): void {
@@ -873,51 +990,19 @@ export class DayNightSystem {
   }
 
   private applySolarState(forceEnv: boolean): void {
-    // Houston, TX (~29.8°N), pleasant late-spring/autumn solar path
-    const solarNoon = 12.5;
-    const latRad = THREE.MathUtils.degToRad(29.8);
-    const declRad = THREE.MathUtils.degToRad(10.0);
-    const hourAngle = ((this.hour - solarNoon) / 12.0) * Math.PI;
+    // True astronomical Sun & Moon ephemeris for Northwest Mall, Houston, TX (1968–2100, America/Chicago)
+    const eph = computeHoustonSkyEphemeris(this.dateIso, this.hour);
+    this.ephemeris = eph;
 
-    const sinElev =
-      Math.sin(latRad) * Math.sin(declRad) +
-      Math.cos(latRad) * Math.cos(declRad) * Math.cos(hourAngle);
-    const elevRad = Math.asin(clamp(sinElev, -1, 1));
-    this.sunElevationDeg = THREE.MathUtils.radToDeg(elevRad);
+    this.sunElevationDeg = eph.sun.altitudeDeg;
+    this.sunAzimuthDeg = eph.sun.azimuthDeg;
+    this.sunDir.set(eph.sun.dir[0], eph.sun.dir[1], eph.sun.dir[2]).normalize();
+    this.moonDir.set(eph.moon.dir[0], eph.moon.dir[1], eph.moon.dir[2]).normalize();
 
-    const cosAz = clamp(
-      (Math.sin(declRad) - Math.sin(latRad) * sinElev) /
-        Math.max(0.0001, Math.cos(latRad) * Math.cos(elevRad)),
-      -1,
-      1,
-    );
-    let azRad = Math.acos(cosAz);
-    if (hourAngle > 0) azRad = Math.PI * 2 - azRad;
-    this.sunAzimuthDeg = THREE.MathUtils.radToDeg(azRad);
-
-    const cosE = Math.cos(elevRad);
-    this.sunDir
-      .set(Math.sin(azRad) * cosE, Math.sin(elevRad), -Math.cos(azRad) * cosE)
-      .normalize();
-
-    // Moon opposite sun with 14° inclination
-    const moonHourAngle = hourAngle + Math.PI;
-    const moonDecl = THREE.MathUtils.degToRad(14.0);
-    const sinMoonE =
-      Math.sin(latRad) * Math.sin(moonDecl) +
-      Math.cos(latRad) * Math.cos(moonDecl) * Math.cos(moonHourAngle);
-    const moonElev = Math.asin(clamp(sinMoonE, -1, 1));
-    const cosMoonAz = clamp(
-      (Math.sin(moonDecl) - Math.sin(latRad) * sinMoonE) /
-        Math.max(0.0001, Math.cos(latRad) * Math.cos(moonElev)),
-      -1,
-      1,
-    );
-    let moonAz = Math.acos(cosMoonAz);
-    if (Math.sin(moonHourAngle) > 0) moonAz = Math.PI * 2 - moonAz;
-    this.moonDir
-      .set(Math.sin(moonAz) * Math.cos(moonElev), Math.sin(moonElev), -Math.cos(moonAz) * Math.cos(moonElev))
-      .normalize();
+    // Rotate starfield celestial sphere around Houston's North Celestial Pole (+29.8 deg True North) by Local Sidereal Time
+    const latRad = THREE.MathUtils.degToRad(NORTHWEST_MALL_LAT);
+    this.stars.rotation.order = 'XYZ';
+    this.stars.rotation.set(-(Math.PI * 0.5 - latRad), -eph.lstRad, 0);
 
     const dayFactor = smoothstep(-2, 16, this.sunElevationDeg);
     const goldenFactor = smoothstep(-4, 6, this.sunElevationDeg) * (1 - smoothstep(10, 28, this.sunElevationDeg));
@@ -963,18 +1048,27 @@ export class DayNightSystem {
     this.nightDomeMat.uniforms.uHorizonColor.value.copy(horizonNight);
     this.envNightDomeMat.uniforms.uHorizonColor.value.copy(horizonNight);
 
-    // Stars & Moon visibility
+    // Stars & physically phased Moon visibility (visible at night and faintly by day when high & bright)
     const starVis = smoothstep(-2, -10, this.sunElevationDeg);
     this.starMat.uniforms.uOpacity.value = starVis;
     this.stars.visible = starVis > 0.01;
 
-    const moonAbove = smoothstep(-2, 6, THREE.MathUtils.radToDeg(moonElev));
-    const moonVis = clamp(nightFactor * moonAbove, 0, 1);
-    this.moonMesh.visible = moonVis > 0.02;
-    this.moonGlow.visible = moonVis > 0.02;
-    (this.moonGlow.material as THREE.SpriteMaterial).opacity = 0.45 * moonVis;
+    const moonAltDeg = eph.moon.altitudeDeg;
+    const moonIllum = eph.moon.illumination;
+    const moonAbove = smoothstep(-1.5, 4.0, moonAltDeg);
+    const moonDayFade = lerp(1.0, 0.42 * smoothstep(0.14, 0.75, moonIllum), dayFactor);
+    const moonVis = clamp(moonAbove * moonDayFade, 0, 1);
 
-    // Directional Sun vs Moon Light (crisp warm Texas sun with rich Cycles-grade shadow contrast)
+    this.moonMat.uniforms.uSunDir.value.copy(this.sunDir);
+    this.moonMat.uniforms.uDayFactor.value = dayFactor;
+    this.moonMat.uniforms.uOpacity.value = moonVis;
+    this.moonMesh.visible = moonAbove > 0.01 && moonVis > 0.015;
+
+    const moonHaloVis = clamp(nightFactor * moonAbove * (0.15 + 0.85 * moonIllum), 0, 1);
+    this.moonGlow.visible = moonHaloVis > 0.02;
+    (this.moonGlow.material as THREE.SpriteMaterial).opacity = 0.48 * moonHaloVis;
+
+    // Directional Sun vs Moon Light (crisp warm Texas sun by day; phase-scaled moonlight when moon is up at night)
     if (this.sunElevationDeg > -1.5) {
       const sunStrength = smoothstep(-1.5, 14, this.sunElevationDeg);
       const colorMix = smoothstep(0, 26, this.sunElevationDeg);
@@ -983,9 +1077,10 @@ export class DayNightSystem {
       this.sunLight.color.copy(this.tmpColor);
       this.sunLight.intensity = lerp(0.65, 5.2, sunStrength);
     } else {
-      const moonStrength = smoothstep(0, 25, THREE.MathUtils.radToDeg(moonElev));
+      const moonStrength = smoothstep(0, 25, moonAltDeg);
+      const phaseScale = 0.12 + 0.88 * moonIllum;
       this.sunLight.color.copy(this.cMoon);
-      this.sunLight.intensity = lerp(0.14, 0.38, moonStrength);
+      this.sunLight.intensity = lerp(0.06, 0.42 * phaseScale, moonStrength);
     }
 
     // Dual-zone Hemisphere & Bounce Light:
@@ -1105,12 +1200,13 @@ export class DayNightSystem {
   public getState(): DayNightState {
     const h = this.hour;
     const e = this.sunElevationDeg;
+    const eph = this.ephemeris;
     let phaseLabel = 'Daylight';
     let skyDescription = 'Clear Houston Sky & Clouds';
 
     if (e < -10) {
       phaseLabel = 'Night';
-      skyDescription = 'Moonlit Sky & Architectural Lights';
+      skyDescription = eph.moon.altitudeDeg > 0 ? 'Moonlit Sky & Architectural Lights' : 'Starlit Sky & Architectural Lights';
     } else if (e < -2) {
       phaseLabel = h < 12 ? 'Dawn Twilight' : 'Blue Hour';
       skyDescription = 'Civil Twilight • Interior Glow Active';
@@ -1120,7 +1216,7 @@ export class DayNightSystem {
     } else if (e < 30) {
       phaseLabel = h < 12 ? 'Morning' : 'Late Afternoon';
       skyDescription = 'Raking Architectural Sunlight';
-    } else if (Math.abs(h - 12.5) < 1.1) {
+    } else if (Math.abs(eph.sun.azimuthDeg - 180) < 16 || e > 72) {
       phaseLabel = 'Solar Noon';
       skyDescription = 'High Overhead Sun • Deep Vault Light';
     } else {
@@ -1129,10 +1225,20 @@ export class DayNightSystem {
     }
 
     return {
+      dateIso: eph.dateIso,
+      tzLabel: eph.tzLabel,
       hour: this.hour,
       paused: this.paused,
       speed: this.speed,
-      sunElevationDeg: this.sunElevationDeg,
+      sunElevationDeg: eph.sun.altitudeDeg,
+      sunAzimuthDeg: eph.sun.azimuthDeg,
+      sunCompass: formatCompassBearing(eph.sun.azimuthDeg),
+      moonElevationDeg: eph.moon.altitudeDeg,
+      moonAzimuthDeg: eph.moon.azimuthDeg,
+      moonCompass: formatCompassBearing(eph.moon.azimuthDeg),
+      moonIllumination: eph.moon.illumination,
+      moonPhaseName: eph.moon.phaseName,
+      moonPhaseIcon: eph.moon.phaseIcon,
       phaseLabel,
       skyDescription,
     };

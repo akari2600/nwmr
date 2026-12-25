@@ -2,18 +2,21 @@
 Coordinates and distances are feet in mall space. This is a check of the model.
 """
 import bpy as b,numpy as np,math,sys,json
-from mathutils import Vector as V
+from mathutils import Matrix, Vector as V
 from pathlib import Path
 S=b.context.scene
 P=Path(__file__).resolve().parent
 dg=b.context.evaluated_depsgraph_get()
+def inv_site_matrix():
+ return Matrix.Rotation(math.radians(float(S.get('MallBearingDeg',0.0))),4,'Z')
 def faces(bounds):
  # Transform after bevels, door rotations, and parenting. Exclude guide linework.
  lower,upper=np.array(bounds)
+ inv=inv_site_matrix()
  for orig in S.objects:
   if orig.type!='MESH' or orig.hide_render or not orig.visible_get():continue
   o=orig.evaluated_get(dg)
-  m=np.array(o.matrix_world)
+  m=np.array(inv@o.matrix_world)
   def world(p):return np.array(p)@m[:3,:3].T+m[:3,3]
   box=world(o.bound_box)
   if np.any(box.min(0)>upper) or np.any(box.max(0)<lower):continue
@@ -94,19 +97,21 @@ if __name__=='__main__' and '--lanes' in sys.argv:check(lanes)
 def furniture():
  # Look for seat or table clipping through nearby construction and waste bins.
  from mathutils.bvhtree import BVHTree
+ inv=inv_site_matrix()
  cache={};objects=[]
  for o in S.objects:
   if o.type!='MESH' or o.hide_render or not o.visible_get():continue
   ev=o.evaluated_get(dg)
-  bounds=np.array([ev.matrix_world@V(corner) for corner in ev.bound_box])
+  mw=inv@ev.matrix_world
+  bounds=np.array([mw@V(corner) for corner in ev.bound_box])
   a,d=bounds.min(0),bounds.max(0)
   if a[2]>3.52 or d[2]<.1 or min(d[0],41)<max(a[0],-41) or min(d[1],141)<max(a[1],-8):continue
   seat=o.name.startswith(('Table •','Dining chair'))
   objects.append((seat,o,a,d))
  def surface(o):
   if o.name not in cache:
-   ev=o.evaluated_get(dg);me=ev.data
-   cache[o.name]=BVHTree.FromPolygons([ev.matrix_world@p.co for p in me.vertices],[list(f.vertices) for f in me.polygons])
+   ev=o.evaluated_get(dg);me=ev.data;mw=inv@ev.matrix_world
+   cache[o.name]=BVHTree.FromPolygons([mw@p.co for p in me.vertices],[list(f.vertices) for f in me.polygons])
   return cache[o.name]
  seats=0;over=[]
  for i,(seat,o,a,d) in enumerate(objects):

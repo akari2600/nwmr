@@ -226,7 +226,7 @@ kbd {
   top: calc(16px + var(--safe-top));
   left: calc(16px + var(--safe-left));
   z-index: 40;
-  width: min(440px, calc(100vw - 32px - var(--safe-left) - var(--safe-right)));
+  width: min(476px, calc(100vw - 32px - var(--safe-left) - var(--safe-right)));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -251,27 +251,32 @@ body.hud-hidden .hud-shell {
 .topbar-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-title {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   color: var(--text-primary);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topbar-sep {
   opacity: 0.35;
+  flex-shrink: 0;
 }
 
 .topbar-clock {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--accent);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-actions {
@@ -532,6 +537,74 @@ body.hud-hidden .hud-shell {
   font-size: 11px;
   color: var(--text-secondary);
   margin-top: 2px;
+}
+
+.moon-meta {
+  font-size: 10.5px;
+  color: rgba(188, 210, 245, 0.78);
+  margin-top: 1px;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.date-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.date-input {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 4px 7px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: rgba(242, 180, 109, 0.65);
+}
+
+.date-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 100%;
+}
+
+.date-chip {
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.date-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.date-chip.active {
+  background: rgba(242, 180, 109, 0.18);
+  border-color: rgba(242, 180, 109, 0.52);
+  color: var(--text-primary);
 }
 
 .segmented {
