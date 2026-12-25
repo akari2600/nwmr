@@ -1,0 +1,95 @@
+name: Deploy Walkthrough to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'model/Northwest Mall.blend'
+      - 'walkthrough/**'
+      - '.github/workflows/deploy-walkthrough.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-walkthrough
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'akari2600/nwmr'
+    runs-on: ubuntu-24.04
+    env:
+      BLENDER_VERSION: '5.3.1'
+      BLENDER_SERIES: '5.3'
+    steps:
+      - name: Checkout repository (with Git LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'walkthrough/package-lock.json'
+
+      - name: Install headless Blender system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            xz-utils \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 \
+            libgl1 libegl1 libglu1-mesa libegl-mesa0 libgl1-mesa-dri
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/opt/blender-${{ env.BLENDER_VERSION }}
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Install Blender ${{ env.BLENDER_VERSION }}
+        run: |
+          BLENDER_DIR="$HOME/.local/opt/blender-${BLENDER_VERSION}"
+          if [ ! -x "$BLENDER_DIR/blender" ]; then
+            TARBALL="Blender${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+            TMP_TAR="$(mktemp /tmp/blender-${BLENDER_VERSION}-XXXXXX.tar.xz)"
+            DOWNLOADED=0
+            for BASE in \
+              "https://mirrors.ocf.berkeley.edu/blender/release" \
+              "https://mirror.clarkson.edu/blender/release" \
+              "https://ftp.nluug.nl/pub/graphics/blender/release" \
+              "https://ftp.halifax.rwth-aachen.de/blender/release" \
+              "https://download.blender.org/release"; do
+              echo "Trying ${BASE}/${TARBALL}..."
+              if curl -fsSL --retry 2 "${BASE}/${TARBALL}" -o "$TMP_TAR"; then
+                DOWNLOADED=1
+                break
+              fi
+            done
+            if [ "$DOWNLOADED" -ne 1 ]; then
+              echo "Failed to download Blender ${BLENDER_VERSION} from all mirrors." >&2
+              exit 1
+            fi
+            rm -rf "$BLENDER_DIR"
+            mkdir -p "$BLENDER_DIR"
+            tar -xJf "$TMP_TAR" --strip-components=1 -C "$BLENDER_DIR"
+            rm -f "$TMP_TAR"
+          fi
+          echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+          "$BLENDER_DIR/blender" --version
+
+      - name: Install Cloudflare CLI (cf)
+        run: |
+          npm install -g cf
+          cf --version
+
+      - name: Export Blender model, build walkthrough, and deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: ./walkthrough/deploy.sh --rebuild

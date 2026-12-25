@@ -40,18 +40,21 @@ for s in [*cameras.values(),*plans.values()]:
  assert s.render.resolution_percentage==100
  assert all(not o.animation_data for o in s.objects)
  assert s.render.filepath.startswith('//stills/')
+SITE_BEARING=float(S.get('MallBearingDeg',0.0))
+SITE_MAT=Matrix.Rotation(math.radians(-SITE_BEARING),4,'Z')
+INV_SITE=SITE_MAT.inverted()
 lensError={}
 for key,v in sources.items():
  sc=cameras[key];o=sc.camera
  w,h=v['wh'];f=v['f']
  assert (sc.render.resolution_x,sc.render.resolution_y)==(w,h)
  assert abs(o.data.lens-f*36/w)<.001
- assert np.linalg.norm(np.array(o.matrix_world.translation)-v['center'])<.0001
+ assert np.linalg.norm(np.array(INV_SITE@o.matrix_world.translation)-v['center'])<.0001
  errors=[]
  for x,y in ((.1,.04),(.6,.7),(.81,.91),(.5,.5),(.25,.35)):
   # Pixel projection through Blender, including its portrait sensor fit.
   point=np.array(v['center'])+np.array(v['rotation']).T@np.array([(x-.5)*w/f,(y-.5)*h/f,1])*90
-  r=world_to_camera_view(sc,o,V(point))
+  r=world_to_camera_view(sc,o,SITE_MAT@V(point))
   errors.append(math.hypot((r.x-x)*w,(1-r.y-y)*h))
  lensError[key]=round(max(errors),6)
  assert max(errors)<.02,(key,errors)
@@ -75,8 +78,17 @@ lights={o.parent.name[:1]:len(o.data.polygons) for o in S.objects if o.name.star
 assert lights=={'C':422,'E':544},lights
 assert len(byname('Rotunda   /   12 sector').data.polygons)==24
 def ray(p,d,length):
- ok,hit,n,idx,o,m=S.ray_cast(dg,p,d,distance=length)
- return (o.name if ok else '',np.array(hit))
+ ok,hit,n,idx,o,m=S.ray_cast(dg,SITE_MAT@V(p),(SITE_MAT.to_3x3()@V(d)).normalized(),distance=length)
+ return (o.name if ok else '',np.array(INV_SITE@hit))
+# Marquee from center court. Sample the first O, through its opening to
+# the lavender plaque, then the bare panel between FOOD and COURT.
+for x,part,depth in [(-2.30,'THE FOOD COURT',53.392),(-1.79,'lavender squares',53.745),
+                     (1.99,'satin panel',53.785)]:
+ name,p=ray((x,51,13.98),(0,1,0),4)
+ assert name.startswith('Marquee • '+part) and abs(p[1]-depth)<.01,(x,name,p)
+letters=byname('Marquee • THE FOOD COURT')
+assert abs(letters.dimensions.y-.289)<.01
+assert all(f.area>0 for f in letters.data.polygons)
 roof=[]
 for x,y,z0,expect in [(1,16,4,45.75),(22,7,4,20.75),(310.95,-.8,4,32.2),
                        (-2,120.6,6,23.87),(4,117.25,6,23.20),(2.15,121,6,24.10),(4,126.5,6,21.72),(0,127.25,6,21.75)]:
@@ -92,7 +104,7 @@ for k in range(12):
   assert '12 sector glazing' in name,(x,y,name,p)
   assert abs(p[2]-(25.-r*3.75/8.8))<.005
 for k,center in {'A':(.5,233.625),'B':(260.5,-179.125),'C':(-179.375,-161.04501)}.items():
- assert np.max(np.abs(np.array(byname(k+'    /    Threshold datum').location[:2])-center))<.0001
+ assert np.max(np.abs(np.array((INV_SITE@byname(k+'    /    Threshold datum').matrix_world.translation)[:2])-center))<.0001
  pivots=[o for o in S.objects if o.name.startswith(k+'    /    Door ') and 'pivot' in o.name]
  assert len(pivots)==4
  for o in pivots:

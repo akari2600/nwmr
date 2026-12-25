@@ -10,7 +10,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 import { upgradeMallMaterials, type MaterialRampSpec } from './materials';
 import { DayNightSystem, type MallLightCluster } from './dayNight';
-import { FPSController, VIEWPOINTS } from './fpsController';
+import { FPSController, getRotatedViewpoints, type Viewpoint } from './fpsController';
 import { LoopMusicPlayer } from './audio';
 
 declare const __HAS_MALL_AUDIO__: boolean;
@@ -98,6 +98,7 @@ const FilmicGradeShader = {
 declare global {
   interface Window {
     __MALL_DEMO__?: {
+      setDate: (dateIso: string) => void;
       setHour: (hour: number) => void;
       setPaused: (paused: boolean) => void;
       goToViewpoint: (index: number) => void;
@@ -106,6 +107,7 @@ declare global {
       setHudHidden: (hidden: boolean) => void;
       setSettingsOpen: (open: boolean) => void;
       setGtaoEnabled: (enabled: boolean) => void;
+      renderFrame: () => void;
     };
   }
 }
@@ -150,6 +152,9 @@ async function bootstrap(): Promise<void> {
   const clockTime = document.getElementById('clock-time')!;
   const phaseBadge = document.getElementById('phase-badge')!;
   const sunMeta = document.getElementById('sun-meta')!;
+  const moonMeta = document.getElementById('moon-meta')!;
+  const datePicker = document.getElementById('date-picker') as HTMLInputElement;
+  const datePresets = document.getElementById('date-presets')!;
   const timeSlider = document.getElementById('time-slider') as HTMLInputElement;
   const speedButtons = document.getElementById('speed-buttons')!;
   const timePresets = document.getElementById('time-presets')!;
@@ -225,13 +230,19 @@ async function bootstrap(): Promise<void> {
     musicVolume.addEventListener('pointerdown', (e) => e.stopPropagation());
   }
 
+  // Optional on-demand still render mode (?still=1) for headless verification on software WebGL
+  const stillMode = params.get('still') === '1' || params.get('still') === 'true';
+  const dprParam = params.has('dpr') ? parseFloat(params.get('dpr')!) : NaN;
+  const maxDpr = Number.isFinite(dprParam) && dprParam > 0 ? dprParam : stillMode ? 1 : isTouchDevice ? 1.75 : 2;
+
   // Renderer setup (Blender-matched AgX tone mapping + 4K soft shadows)
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !stillMode,
+    preserveDrawingBuffer: stillMode,
     powerPreference: 'high-performance',
   });
-  const pixelRatio = Math.min(window.devicePixelRatio, isTouchDevice ? 1.75 : 2);
+  const pixelRatio = Math.min(window.devicePixelRatio, maxDpr);
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.AgXToneMapping;
@@ -255,7 +266,7 @@ async function bootstrap(): Promise<void> {
     Math.floor(window.innerHeight * pixelRatio),
     {
       type: THREE.HalfFloatType,
-      samples: isTouchDevice ? 2 : 4,
+      samples: stillMode ? 0 : isTouchDevice ? 2 : 4,
     },
   );
   const composer = new EffectComposer(renderer, composerRT);
@@ -448,11 +459,36 @@ async function bootstrap(): Promise<void> {
   };
   bindTouchControls();
 
-  // Build Viewpoints UI
+  // Load manifest first for cache-busting and real-world site bearing (degrees CW from True North)
+  loadingStatus.textContent = 'Downloading Northwest Mall geometry…';
+  progressFill.style.width = '18%';
+
+  let modelQuery = '';
+  let mallBearingDeg = 0;
+  try {
+    const manifestRes = await fetch(`./models/model-manifest.json?t=${Date.now()}`);
+    if (manifestRes.ok) {
+      const manifest = (await manifestRes.json()) as {
+        exportedAtIso?: string;
+        mallBearingDeg?: number;
+      };
+      if (manifest.exportedAtIso) {
+        modelQuery = `?v=${encodeURIComponent(manifest.exportedAtIso)}`;
+      }
+      if (typeof manifest.mallBearingDeg === 'number' && Number.isFinite(manifest.mallBearingDeg)) {
+        mallBearingDeg = manifest.mallBearingDeg;
+      }
+    }
+  } catch {
+    // Manifest is optional
+  }
+
+  // Build Viewpoints UI in True-North world coordinates
+  const viewpoints: Viewpoint[] = getRotatedViewpoints(mallBearingDeg);
   const vpButtons: HTMLButtonElement[] = [];
 
   const setActiveViewpoint = (idx: number) => {
-    const vp = VIEWPOINTS[idx];
+    const vp = viewpoints[idx];
     if (!vp) return;
     fps.teleportTo(vp);
     locationReadout.textContent = vp.subtitle;
@@ -462,14 +498,16 @@ async function bootstrap(): Promise<void> {
       camera.getWorldDirection(fwd);
       dayNightRef.snapToCamera(camera.position, fwd);
     }
+    scheduleStillRender();
     // Auto-collapse drawer on mobile after picking a viewpoint so user sees the view immediately
     if (isTouchDevice || window.innerWidth <= 768) {
       setSettingsOpen(false);
     }
   };
   let dayNightRef: DayNightSystem | null = null;
+  let scheduleStillRender = (): void => {};
 
-  VIEWPOINTS.forEach((vp, i) => {
+  viewpoints.forEach((vp, i) => {
     const btn = document.createElement('button');
     btn.className = 'vp-btn';
     btn.innerHTML = `<span class="vp-num">${i + 1}</span><span>${vp.label}</span>`;
@@ -481,23 +519,6 @@ async function bootstrap(): Promise<void> {
     viewpointsBar.appendChild(btn);
     vpButtons.push(btn);
   });
-
-  // Load GLB model (supports Draco-compressed exports & cache-busts via manifest)
-  loadingStatus.textContent = 'Downloading Northwest Mall geometry…';
-  progressFill.style.width = '18%';
-
-  let modelQuery = '';
-  try {
-    const manifestRes = await fetch(`./models/model-manifest.json?t=${Date.now()}`);
-    if (manifestRes.ok) {
-      const manifest = (await manifestRes.json()) as { exportedAtIso?: string };
-      if (manifest.exportedAtIso) {
-        modelQuery = `?v=${encodeURIComponent(manifest.exportedAtIso)}`;
-      }
-    }
-  } catch {
-    // Manifest is optional
-  }
 
   const dracoLoader = new DRACOLoader();
   dracoLoader.setDecoderPath('./draco/');
@@ -545,14 +566,23 @@ async function bootstrap(): Promise<void> {
   progressFill.style.width = '96%';
   await new Promise((r) => requestAnimationFrame(r));
 
-  const dayNight = new DayNightSystem(scene, renderer, materials, blenderLights, isTouchDevice);
+  const initDateParam = params.get('date') ?? undefined;
+  const dayNight = new DayNightSystem(
+    scene,
+    renderer,
+    materials,
+    blenderLights,
+    isTouchDevice,
+    mallBearingDeg,
+    initDateParam,
+  );
   dayNightRef = dayNight;
 
   // Set starting viewpoint (Aerial Approach — 2× mall height tilted down into Center Court)
   const initVp = params.has('vp') ? parseInt(params.get('vp')!, 10) : 0;
-  const safeVp = Number.isFinite(initVp) && initVp >= 0 && initVp < VIEWPOINTS.length ? initVp : 0;
-  fps.teleportTo(VIEWPOINTS[safeVp]);
-  locationReadout.textContent = VIEWPOINTS[safeVp].subtitle;
+  const safeVp = Number.isFinite(initVp) && initVp >= 0 && initVp < viewpoints.length ? initVp : 0;
+  fps.teleportTo(viewpoints[safeVp]);
+  locationReadout.textContent = viewpoints[safeVp].subtitle;
   vpButtons.forEach((b, i) => b.classList.toggle('active', i === safeVp));
 
   if (params.has('hour')) {
@@ -592,18 +622,44 @@ async function bootstrap(): Promise<void> {
     btnPlayPause.setAttribute('aria-pressed', String(dayNight.paused));
   };
 
+  const getTodayIso = () => {
+    const now = new Date();
+    const y = Math.min(2100, Math.max(1968, now.getFullYear()));
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  };
+
   let isScrubbing = false;
   const syncClockUI = () => {
     const st = dayNight.getState();
     const formatted = dayNight.formatClock();
-    clockTime.textContent = formatted;
-    topbarClock.textContent = formatted;
+    clockTime.textContent = `${formatted} ${st.tzLabel}`;
+    topbarClock.textContent = `${st.dateIso} · ${formatted}`;
     phaseBadge.textContent = st.phaseLabel;
-    const elevStr = st.sunElevationDeg >= 0 ? `Sun +${Math.round(st.sunElevationDeg)}°` : `Sun ${Math.round(st.sunElevationDeg)}°`;
+    const elevStr =
+      st.sunElevationDeg >= 0
+        ? `Sun +${Math.round(st.sunElevationDeg)}° ${st.sunCompass}`
+        : `Sun ${Math.round(st.sunElevationDeg)}° ${st.sunCompass}`;
     sunMeta.textContent = `${elevStr} • ${st.skyDescription}`;
+    const illumPct = Math.round(st.moonIllumination * 100);
+    const moonAltStr =
+      st.moonElevationDeg >= 0
+        ? `+${Math.round(st.moonElevationDeg)}° ${st.moonCompass}`
+        : 'Below horizon';
+    moonMeta.textContent = `${st.moonPhaseIcon} ${st.moonPhaseName} (${illumPct}%) • ${moonAltStr}`;
+    if (datePicker.value !== st.dateIso) {
+      datePicker.value = st.dateIso;
+    }
+    const todayIso = getTodayIso();
+    datePresets.querySelectorAll<HTMLButtonElement>('button[data-date]').forEach((b) => {
+      const target = b.dataset.date === 'today' ? todayIso : b.dataset.date;
+      b.classList.toggle('active', target === st.dateIso);
+    });
     if (!isScrubbing) {
       timeSlider.value = st.hour.toFixed(2);
     }
+    scheduleStillRender();
   };
 
   syncPlayUI();
@@ -621,6 +677,33 @@ async function bootstrap(): Promise<void> {
   };
   btnPlayPause.addEventListener('click', onTogglePlay);
   btnTopPlay.addEventListener('click', onTogglePlay);
+
+  datePicker.addEventListener('click', (e) => e.stopPropagation());
+  datePicker.addEventListener('change', () => {
+    if (datePicker.value) {
+      dayNight.setDate(datePicker.value, true);
+      syncClockUI();
+    }
+  });
+
+  datePresets.querySelectorAll<HTMLButtonElement>('button[data-date]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const raw = btn.dataset.date || 'today';
+      const targetDate = raw === 'today' ? getTodayIso() : raw;
+      dayNight.setDate(targetDate, false);
+      if (btn.dataset.hour) {
+        const hr = parseFloat(btn.dataset.hour);
+        if (Number.isFinite(hr)) {
+          dayNight.setHour(hr, true);
+          syncClockUI();
+          return;
+        }
+      }
+      dayNight.setDate(targetDate, true);
+      syncClockUI();
+    });
+  });
 
   timeSlider.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
@@ -692,15 +775,52 @@ async function bootstrap(): Promise<void> {
       setHelpOpen(false);
     } else if (e.code.startsWith('Digit')) {
       const idx = parseInt(e.code.replace('Digit', ''), 10) - 1;
-      if (idx >= 0 && idx < VIEWPOINTS.length) {
+      if (idx >= 0 && idx < viewpoints.length) {
         setActiveViewpoint(idx);
       }
     }
   });
 
+  const clock = new THREE.Clock();
+  const animFwd = new THREE.Vector3();
+  let uiAccum = 0;
+
+  const updateCameraNearForAltitude = (): void => {
+    const targetNear =
+      camera.position.y > 25 ? Math.min(3.5, Math.max(0.15, (camera.position.y - 12) * 0.012)) : 0.15;
+    if (Math.abs(camera.near - targetNear) > 0.02) {
+      camera.near = targetNear;
+      camera.updateProjectionMatrix();
+    }
+  };
+
+  let stillRafPending = false;
+  const renderSingleFrame = (): void => {
+    updateCameraNearForAltitude();
+    camera.getWorldDirection(animFwd);
+    dayNight.update(0, camera.position, animFwd);
+    composer.render();
+  };
+  if (stillMode) {
+    scheduleStillRender = () => {
+      if (stillRafPending) return;
+      stillRafPending = true;
+      requestAnimationFrame(() => {
+        stillRafPending = false;
+        renderSingleFrame();
+      });
+    };
+  }
+
   // Debug / Automation API
   const camFwdTmp = new THREE.Vector3();
   window.__MALL_DEMO__ = {
+    setDate: (dateIso: string) => {
+      dayNight.setDate(dateIso, true);
+      camera.getWorldDirection(camFwdTmp);
+      dayNight.snapToCamera(camera.position, camFwdTmp);
+      syncClockUI();
+    },
     setHour: (h: number) => {
       dayNight.setHour(h, true);
       camera.getWorldDirection(camFwdTmp);
@@ -720,20 +840,23 @@ async function bootstrap(): Promise<void> {
       fps.setCameraPose(pos, target);
       camera.getWorldDirection(camFwdTmp);
       dayNight.snapToCamera(camera.position, camFwdTmp);
+      scheduleStillRender();
     },
     setFlyMode: (fly: boolean) => fps.setFlyMode(fly),
     setHudHidden: (hidden: boolean) => document.body.classList.toggle('hud-hidden', hidden),
     setSettingsOpen,
     setGtaoEnabled: (enabled: boolean) => {
       gtaoPass.enabled = enabled;
+      scheduleStillRender();
     },
+    renderFrame: renderSingleFrame,
   };
 
   // Resize handling (updates aspect & adapts FOV for portrait mobile screens)
   window.addEventListener('resize', () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const pr = Math.min(window.devicePixelRatio, isTouchDevice ? 1.75 : 2);
+    const pr = Math.min(window.devicePixelRatio, maxDpr);
     camera.fov = w <= 768 ? 68 : 60;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -742,12 +865,13 @@ async function bootstrap(): Promise<void> {
     composer.setPixelRatio(pr);
     composer.setSize(w, h);
     bloomPass.resolution.set(w, h);
+    scheduleStillRender();
   });
 
   // Fade out loading screen cleanly
   progressFill.style.width = '100%';
   loadingStatus.textContent = 'Ready.';
-  if (params.get('instant') === '1') {
+  if (params.get('instant') === '1' || stillMode) {
     loadingOverlay.style.display = 'none';
     enterPrompt.classList.remove('hidden');
   } else {
@@ -764,15 +888,12 @@ async function bootstrap(): Promise<void> {
     });
   }
 
-  const clock = new THREE.Clock();
-  const animFwd = new THREE.Vector3();
-  let uiAccum = 0;
-
   function animate(): void {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
 
     fps.update(dt);
+    updateCameraNearForAltitude();
     camera.getWorldDirection(animFwd);
     dayNight.update(dt, camera.position, animFwd);
 
@@ -785,7 +906,11 @@ async function bootstrap(): Promise<void> {
     composer.render();
   }
 
-  animate();
+  if (stillMode) {
+    renderSingleFrame();
+  } else {
+    animate();
+  }
 }
 
 bootstrap().catch((err) => {
