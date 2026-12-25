@@ -1,0 +1,3 @@
+{
+  "install": "bash .agents/skills/blender-headless/scripts/setup.sh"
+}
