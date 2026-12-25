@@ -80,6 +80,15 @@ assert len(byname('Rotunda   /   12 sector').data.polygons)==24
 def ray(p,d,length):
  ok,hit,n,idx,o,m=S.ray_cast(dg,SITE_MAT@V(p),(SITE_MAT.to_3x3()@V(d)).normalized(),distance=length)
  return (o.name if ok else '',np.array(INV_SITE@hit))
+# Marquee from center court. Sample the first O, through its opening to
+# the lavender plaque, then the bare panel between FOOD and COURT.
+for x,part,depth in [(-2.30,'THE FOOD COURT',53.392),(-1.79,'lavender squares',53.745),
+                     (1.99,'satin panel',53.785)]:
+ name,p=ray((x,51,13.98),(0,1,0),4)
+ assert name.startswith('Marquee • '+part) and abs(p[1]-depth)<.01,(x,name,p)
+letters=byname('Marquee • THE FOOD COURT')
+assert abs(letters.dimensions.y-.289)<.01
+assert all(f.area>0 for f in letters.data.polygons)
 roof=[]
 for x,y,z0,expect in [(1,16,4,45.75),(22,7,4,20.75),(310.95,-.8,4,32.2),
                        (-2,120.6,6,23.87),(4,117.25,6,23.20),(2.15,121,6,24.10),(4,126.5,6,21.72),(0,127.25,6,21.75)]:

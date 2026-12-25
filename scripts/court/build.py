@@ -200,7 +200,6 @@ grout=mat('Court   /   sanded joints','998873',rough=.74)
 rubine=mat('Court   /   cabernet tile','862831',.05,.23)
 salmon=mat('Court   /   persimmon','dd674d',.08,.37)
 mauve=mat('Court   /   lilac enamel','97788d',.04,.25)
-gold=mat('Court   /   ochre tile','d79355',.1,.38)
 pearl=mat('Court   /   fascia','f6eedd',rough=.38)
 wood=mat('Court   /   satin maple','bd8853',rough=.31,pattern=('dda774',.95))
 edge=mat('Court   /   white oak edging','edc492',rough=.37,pattern=('c38a51',2.2))
@@ -660,37 +659,28 @@ for key,j in [('420',3),('420',2),('418',2),('260',2),('Court-corner',3),('Court
 # Food court entrance 19.75 ft from the traced neighboring shop lines
 fl,fright=unit['418'][2][0],unit['260'][3][0];fc=(fl+fright)/2
 fwidth=fright-fl;fy=unit['418'][2][1]
-o=Mesh(north,'Marquee • decorated enamel panel')
-o.box(plaster,fc,fy+.5,13.65,fwidth,1,6.64)
-o.box(brown,fc,fy-.13,16.36,fwidth,.25,.55)
-o.box(pearl,fc,fy-.26,13.15,fwidth-.1,.41,5.72)
-for j in range(21):
- for k in range(3):
-  o.box(mauve if (j+k)%2==1 and k<2 else white,fc+(j-10)*.814,fy-.479,14.63-k*.72,.789,.071,.71)
-for k in [-1,1]:
- path(o,brass,[(fc-8.7+i*.62,fy-.57,12.92+.72*sin(i*.235+2.3)+k*.055) for i in range(29)],.029,8)
-for j in range(17):
- xx=fc-8.6+j*1.06
- zz=11.19+(j%2)*1.19+.15*sin(j*1.3)
- theta=random.uniform(-.35,.35)
- o.prism(mauve,[(xx+dx*cos(theta)-dz*sin(theta),fy-.535,zz+dx*sin(theta)+dz*cos(theta)) for dx,dz in [(-.37,-.37),(.37,-.37),(.37,.37),(-.37,.37)]],(0,-.12,0))
-o.box(gold,fc,fy-.26,10.24,fwidth,.67,.119)
-o.emit(.028)
-label(north,'THE  FOOD  COURT',(fc+.071,fy-.701,13.83),16.5,1.18,brown,'Arial Bold',dep=.192)
-label(north,'THE  FOOD  COURT',(fc,fy-.914,13.93),16.5,1.18,salmon,'Arial Bold',dep=.103)
+from marquee import build_marquee
+build_marquee(north,Mesh,mat,fc,fy,fwidth,plaster,iron)
+# Preserve the seeded shop displays downstream of the old 17 random tile angles.
+for _ in range(17):random.random()
 # Cased chase with incandescent lamps running back to the dining area
-o=Mesh(north,'Marquee • festoon lamps and brass edges')
+o=Mesh(north,'Marquee • festoon lamps and jambs')
 for x in [fl,fright]:
  o.box(white,x,fy+.61,5.17,.79,1.17,10.34)
- for h in [.38,8.5]:o.box(iron,x,fy+.61,h,.85,1.24,.31)
+ for h in [.38,3.27,8.5]:o.box(jade2,x,fy+.61,h,.81,1.19,.31)
+# Three close rows of small lamps across the head, set back from its face.
+o.box(shadow,fc,fy+.62,10.30,13.5,.68,.08)
+o.box(white,fc,fy+.62,10.19,13.5,.68,.14)
+for j in range(-13,14):
+ for row in (-1,0,1):
+  x,y=fc+j*.49,fy+.62+row*.20
+  o.cyl(shadow,(x,y,10.07),(x,y,10.12),.057,8)
+  lathe(o,bulb,x,y,[(9.934,.003),(9.955,.057),(10.012,.074),(10.076,.046)],10)
 for x in [fc-6.55,fc+6.55]:
- o.box(bronze,x,76.73,10.18,.39,44.5,.31)
- for y in np.arange(54.6,98.95,.455):
-  lathe(o,bulb,x,y,[(9.81,.04),(9.87,.135),(9.98,.14),(10.06,.081)],8)
+ o.rect(white,x-.2,x+.2,fy+.96,98.98,10.12,10.34)
+ for y in np.arange(fy+1.15,98.95,.455):
+  lathe(o,bulb,x,y,[(9.934,.003),(9.955,.057),(10.012,.074),(10.12,.046)],8)
  for y in [57,70,86,96]:lamp('Fairground lamps',(x,y,9.68),60,1.6,(1,.52,.25))
-o.box(bronze,fc,54.72,10.17,13.28,.52,.37)
-for x in np.arange(fc-6.25,fc+6.3,.455):
- lathe(o,bulb,x,54.59,[(9.77,.04),(9.86,.14),(9.97,.15),(10.06,.07)],12)
 o.emit()
 
 
