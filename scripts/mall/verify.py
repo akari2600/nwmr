@@ -96,6 +96,37 @@ for x,y,z0,expect in [(1,16,4,45.75),(22,7,4,20.75),(310.95,-.8,4,32.2),
  assert abs(p[2]-expect)<.25,(x,y,name,p)
  if 100<y<130:assert '12 sector glazing' in name
  roof.append(dict(x=x,y=y,z=round(float(p[2]),4),object=name))
+# Calibrated concourse ceilings and open skylight/clerestory shafts.
+concourse_ceilings=[]
+for label_z,x,y,z0,expect,tol,need in [
+ ('Food approach tray',.5,76.,4,11.00,.15,''),
+ ('Entrance A smooth tray',.5,185.,4,11.90,.15,''),
+ ('West Court 2 ceiling',-112.1,15.,4,20.25,.20,''),
+ ('West Court 2 side aisle',-110.,-10.,4,10.41,.15,''),
+ ('West Gallery smooth ceiling',-280.,5.,4,14.25,.15,''),
+ ('West Gallery Well 1 skylight',-313.,0.,4,27.67,.35,'Low strip lights'),
+ ('West Gallery Well 2 skylight',-252.,0.,4,27.67,.35,'Low strip lights'),
+ ('West Court 4 ceiling',-362.,16.,4,18.00,.20,''),
+ ('West Court 4 fountain skylight',-378.5,2.,4,26.95,.65,'Low strip lights'),
+ ('Entrance D ceiling',-390.,90.,4,10.60,.15,''),
+ ('Entrance C south corridor',-179.4,-140.,4,11.00,.15,''),
+ ('Entrance C Court 3 high hall',-179.4,-82.,4,17.00,.20,''),
+ ('Entrance C east sloped skylight',-166.,-82.,11.5,13.95,.35,'Stepped ceiling'),
+ ('East Court 6 ceiling',134.5,11.5,4,16.25,.20,''),
+ ('East Court 6 north strip skylight',135.,26.4,4,27.07,.35,'Low strip lights'),
+ ('East Court 6 south strip skylight',140.,-12.,4,27.07,.35,'Low strip lights'),
+ ('Entrance B south bay',260.,-145.,4,10.70,.15,''),
+ ('Entrance B raised middle bay',260.,-90.,4,14.00,.15,''),
+ ('Entrance B north bay',260.,-40.,4,10.35,.15,''),
+]:
+ name,p=ray((x,y,z0),(0,0,1),55)
+ assert abs(p[2]-expect)<tol,(label_z,x,y,name,p,expect)
+ if need:assert need in name,(label_z,name,need)
+ concourse_ceilings.append(dict(zone=label_z,x=x,y=y,z=round(float(p[2]),4),object=name))
+# West Court 2 south clerestory glazing opens to exterior sky at Y=-4.5, Z=17.4.
+cl_name,cl_p=ray((-110.,15.,17.4),(0,-1,0),40)
+assert 'clerestory monitor' in cl_name and abs(cl_p[1]-(-4.5))<.35,(cl_name,cl_p)
+print('Concourse ceiling checks',len(concourse_ceilings),'zones + clerestory verified',flush=True)
 for k in range(12):
  t=(k+1)*math.pi/6
  for r in (2.2,6.4,7.91):

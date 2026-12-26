@@ -47,7 +47,7 @@ The build creates the exterior, center court and walls in `exports/`, assembles 
 | [scripts/](scripts/) | Blender assembly, tracing, inspection and validation |
 | [walkthrough/](walkthrough/) | Three.js source, Blender exporter and locked npm dependencies |
 | [vrchat/](vrchat/) | Reserved for the planned Unity world |
-| [docs/](docs/) | [Model guide](docs/field-notes.md), [court measurements](docs/court.md), [wall study](docs/walls.md) and [build notes](docs/rebuilding.md) |
+| [docs/](docs/) | [Model guide](docs/field-notes.md), [concourse ceilings](docs/ceilings.md), [court measurements](docs/court.md), [wall study](docs/walls.md) and [build notes](docs/rebuilding.md) |
 
 ## Source material
 

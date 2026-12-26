@@ -173,7 +173,8 @@ def porch():
   o.box(backglass,sign*9.49,-d/2,11.067,.18,d+.25,1.88)
  o.rect(rust,-13.014,13.014,-d,.32,head,ht)
  o.rect(backglass,-9.54,9.54,-d-.021,.2,head-.16,head)
- o.rect(iron,-9.54,9.54,.187,.37,10.38,head-.14)
+ for a,d in [(-9.54,-7.1),(7.1,9.54)]:
+  o.rect(iron,a,d,.187,.37,10.38,head-.14)
  for x in (-9.425,9.425):
   o.box(maroon,x,-d-.015,15.69,.056,.05,7.42)
  o.box(backer,0,-d+.174,ht-.166,25.77,.54,.366)

@@ -5,8 +5,8 @@ def open_shell():
  old=ob('Perimeter • lease')
  m=old.data
  assert len(m.vertices)%8==0 and len(m.polygons)==len(m.vertices)//8*6
- o=Mesh(old.users_collection[0],'Perimeter  /  open at entrance A, B and C')
- apertures=[(-179.375,-161.,9.75),(260.5,-178.,9.75),(.5,240.,12.984)]
+ o=Mesh(old.users_collection[0],'Perimeter  /  open at entrance A, B, C and D')
+ apertures=[(-179.375,-161.,9.75),(260.5,-178.,9.75),(.5,240.,12.984),(-389.9375,181.,6.0)]
  for j in range(len(m.vertices)//8):
   xyz=np.array([m.vertices[j*8+i].co for i in range(8)])
   mat0=m.materials[m.polygons[j*6].material_index]
@@ -17,16 +17,29 @@ def open_shell():
    ranges=[(lo,hi) for l,r in ranges for lo,hi in [(l,min(r,a-w)),(max(l,a+w),r)] if hi>lo+.005]
   for a,d in ranges:o.rect(mat0,a,d,y,Y,z,Z)
  o.emit();drop(old)
- for k in 'ABC':delete_tree(b.data.objects['Entrance '+k])
+ for k in 'ABCD':delete_tree(b.data.objects['Entrance '+k])
 open_shell()
 # The lower roof, formerly solid under the circular lantern, is now open through
-# the full assembly. The two cuts of the original barrel vaults remain intact.
+# the full assembly. All concourse skylights and clerestories open to the sky.
 old=ob('Lower deck')
 gravel=old.data.materials[0]
-base=Mesh(old.users_collection[0],'Lower deck  /  court, arcade and round well open')
+base=Mesh(old.users_collection[0],'Lower deck  /  court, arcade, skylights and clerestories open')
 # Lower service roof inside the north parapet, between the west and east roof terraces.
-roof(base,gravel,-401,401,-161,161,20,[(-40,40,-25,55),(242,378,-8,6),(-160,160,55,161)])
+roof(base,gravel,-401,401,-161,161,20,[(-40,40,-25,55),(242,378,-8,6),(-160,160,55,161),(-160,-80,-28,55),(-384,-368,-4,12),(-324,-302,-4,4),(-264,-240,-4,4),(-170,-152,-113,-50.5),(111.5,159,23.6,29.2),(121.5,159,-14.8,-9.2)])
 roof(base,gravel,-160,160,55,240,16,[(-21.5,22.5,96.875,142.375)])
+# Recessed 14.8 ft service light pockets flanking West Court 2's N & S clerestory windows.
+roof(base,gravel,-160,-80,-28,-4.5,14.8)
+roof(base,gravel,-160,-80,34.5,55,14.8)
+base.box(silver,-120.,-28.,17.4,80.4,.4,5.2)
+for x in (-160.,-80.):
+ base.box(silver,x,-16.25,17.4,.4,23.9,5.2)
+ base.box(silver,x,44.75,17.4,.4,20.9,5.2)
+base.box(silver,-120.,55.,15.4,80.4,.4,1.2)
+# Recessed 11.0 ft service pocket beside Entrance C's east sloped clerestory skylight.
+roof(base,gravel,-162.5,-152,-113,-50.5,11.0,th=.4)
+base.box(silver,-152.,-81.75,15.5,.4,62.9,9.0)
+for y in (-113.,-50.5):
+ base.box(silver,-161.,y,15.5,18.4,.4,9.0)
 for sgn in (-1,1):
  base.box(silver,sgn*160.,157.47,17.91,.409,204.99,4.139)
  base.box(silver,sgn*100.,55.07,17.92,120.,.323,4.159)
@@ -37,6 +50,14 @@ for a,d,m,n in [(-401,-239,-178,-161),(-121,401,-178,-161),(-401,-380,161,181),(
 base.emit();drop(old)
 for name in ('Food court • polygonal','Food court • lantern plinth','Inner food court • recessed','Food stalls • soffit','Distant display • context','Distant hall • soft blue','Food court wash'):
  drop(ob(name))
+# Reposition legacy low-height gallery fill lights inside the raised West Court 2 and East Court 6 halls.
+for o in list(court.all_objects):
+ if o.type=='LIGHT' and o.name.startswith(('Gallery pool','Corridor fill','Gallery • kiosk fill','Corridor • recess','Gallery • back wall')):
+  x,y,z=o.location
+  if -160<x<-80 and -5<y<35:
+   o.location.z=15.6;o.data.energy*=.55
+  elif 110<x<160.5:
+   o.location.z=12.4;o.data.energy*=.55
 # Remove the two temporary end walls occluding the long gallery.
 remove_faces(ob('Sightline limits'),lambda v:v.index<16)
 for o in list(court.all_objects):
@@ -80,6 +101,13 @@ for o in list(G.all_objects):
   excluded.append(o['Plan no']);drop(o)
  elif o.name.startswith('Floor   /'):o.location.z=-.009
  elif o.name.startswith('Gallery subfloor'):o.location.z=-.075
+ elif o.type=='MESH' and o.get('Plan kind')=='Partition':
+  x1,x2=sorted([float(o['Plan x1']),float(o['Plan x2'])])
+  y1,y2=sorted([float(o['Plan y1']),float(o['Plan y2'])])
+  if x2>-170.0 and x1<-151.5 and y2>-113.5 and y1<-50.0:
+   for v in o.data.vertices:
+    if v.co.z>10.4:v.co.z=10.4
+   o.data.update()
 for c in G.children:
  if c.name.startswith('09 '):c.hide_viewport=True
 # Keep the original kiosk display and court furniture. Clear an aisle between

@@ -242,7 +242,10 @@ for (x,y),(X,Y) in zip(outline,outline[1:]+outline[:1]):
   u=V((x,y,0))+v*i/num;body.box(stone,u.x,u.y,10,1.22,1.22,19.8)
 body.emit()
 base=Mesh(shell,'Lower deck • open at both vaults')
-roof(base,gravel,-401,401,-161,161,20,[(-20,20,-5,35),(242,378,-8,6)])
+roof(base,gravel,-401,401,-161,161,20,[(-40,40,-25,55),(242,378,-8,6),(-160,-80,-28,55),(-384,-368,-4,12),(-324,-302,-4,4),(-264,-240,-4,4),(-170,-152,-113,-50.5),(111.5,159,23.6,29.2),(121.5,159,-14.8,-9.2)])
+roof(base,gravel,-160,-80,-28,-4.5,14.8)
+roof(base,gravel,-160,-80,34.5,55,14.8)
+roof(base,gravel,-162.5,-152,-113,-50.5,11.0,th=.4)
 for a,d,m,n in [(-401,-239,-178,-161),(-121,401,-178,-161),(-401,-380,161,181),(-380,391,161,240),(-380,-40,240,260),(40,391,240,260),(160,391,260,281)]:
  roof(base,gravel,a,d,m,n,20)
 base.emit()
@@ -257,26 +260,37 @@ deck.emit()
 def raised(n,x0,x1,y0,y1,h,base=20,C=terrace,m=ivory):
  o=Mesh(C,n);o.rect(m,x0,x1,y0,y1,base,h-.4);o.rect(gravel,x0,x1,y0,y1,h-.4,h)
  ring(o,edge,(x0+x1)/2,(y0+y1)/2,h-.22,x1-x0+.3,y1-y0+.3,.46,.22);return o
-raised('West • arcade roof',-400,-78,-20,20,25.6).emit()
-raised('West • end court',-400,-346,-59,55,25.65).emit()
+def raised_open(n,x0,x1,y0,y1,h,holes=(),base=20,C=terrace,m=ivory,w=.6):
+ o=Mesh(C,n)
+ ring(o,m,(x0+x1)/2,(y0+y1)/2,(base+h-.4)/2,x1-x0,y1-y0,h-.4-base,w)
+ roof(o,gravel,x0,x1,y0,y1,h,holes,th=.4)
+ ring(o,edge,(x0+x1)/2,(y0+y1)/2,h-.22,x1-x0+.3,y1-y0+.3,.46,.22);return o
+raised_open('West • arcade roof',-346,-160,-20,20,25.6,[(-323,-303,-2.2,2.2),(-263,-241,-2.2,2.2)]).emit()
+raised_open('West • end court',-400,-346,-59,55,25.65,[(-381,-371,-1.0,9.0)]).emit()
 raised('Food court • lantern plinth',-39,39,84,162,24).emit()
 raised('East • retail step',160,390,39,259,21.8).emit()
-raised('East • cross court',80,148,-22,28,25).emit()
+raised_open('East • cross court',108,162,-18,32,25,[(112,158.5,24.4,28.4),(122,158.5,-14.0,-10.0)]).emit()
 raised('South • raised tenant roof',230,315,-152,-62,24).emit()
 raised('South • rear block',-259,-185,-147,-87,24).emit()
-# Transverse clerestory immediately west of court
-cl=Mesh(terrace,'West court • four sets of clerestory windows')
-cl.rect(gravel,-161,-80,-25,35,27.5,28)
-for yy in [-25,35]:
- cl.box(wall,-120.5,yy,23.35,81,.6,8.7)
- for xx in [-137,-104]:cl.cyl(frame,(xx,yy,21.3),(xx,yy+(1 if yy>0 else -1)*.85,21.3),1.08)
-for x in [-161,-80]:
- cl.box(wall,x,5,26.27,.8,60,2.55)
- cl.box(stone,x,5,19.6,.8,60,1.2)
- for i in range(5):cl.box(wall,x,-25+15*i,22.5,.71,1,5)
- for i in range(20):
-  cl.box(frame,x,-25+3*i,22.5,.46,.15,5)
-  cl.box(shop,x,-23.5+3*i,22.5,.14,2.95,5)
+# Longitudinal clerestory hall (West Court 2) with north and south window banks
+cl=Mesh(terrace,'West court • north and south clerestory monitor')
+cl.rect(gravel,-160.4,-79.6,-4.6,34.6,20.55,21.05)
+ring(cl,edge,-120,15,20.92,81.1,39.5,.38,.28)
+for x in [-160,-80]:
+ cl.box(wall,x,15,17.9,.7,39.0,6.2)
+for yy in [-4.5,34.5]:
+ cl.box(wall,-120,yy,15.15,80.4,.55,.70)
+ cl.box(wall,-120,yy,20.05,80.4,.55,1.50)
+ cl.box(frame,-120,yy,15.52,80.2,.44,.14)
+ cl.box(frame,-120,yy,19.28,80.2,.44,.14)
+ for bx in [-160,-140,-120,-100,-80]:
+  cl.box(wall,bx,yy,17.4,1.9,.65,3.85)
+ for bay in range(4):
+  x0=-160+bay*20+0.95;x1=-140+bay*20-0.95
+  for p in range(5):
+   px0=x0+(x1-x0)*p/5;px1=x0+(x1-x0)*(p+1)/5
+   cl.poly(glass,[(px0,yy,15.58),(px1,yy,15.58),(px1,yy,19.22),(px0,yy,19.22)])
+   if p>0:cl.box(frame,px0,yy,17.4,.14,.32,3.76)
 cl.emit()
 # Circular low pyramidal light visible next to central court
 sky=Mesh(terrace,'Food court • polygonal lantern')
@@ -287,13 +301,30 @@ for i in range(12):
  sky.bar(edge,pt(i),(0,116,28.7),.2)
 sky.emit()
 strips=Mesh(terrace,'Low strip lights • west and crossing')
-for x,y,h,l in [(-249,0,25.6,23),(-304,0,25.6,23),(114,25,25,60),(114,-19,25,60),(273,-66,24,74)]:
- strips.box(frame,x,y,h+.2,l,4,.4)
+for x,y,h,l,w in [(-313,0,25.6,20.4,4.6),(-252,0,25.6,22.4,4.6),(135.25,26.4,25,46.8,4.4),(140.25,-12.0,25,36.8,4.4)]:
+ ring(strips,frame,x,y,h+.22,l+.35,w+.35,.44,.25)
+ ry=w/2
  for j in range(10):
-  def f(i,u):return (u,y+2*cos(i*pi/10),h+.4+1.7*sin(i*pi/10))
+  def f(i,u):return (u,y+ry*cos(i*pi/10),h+.42+1.65*sin(i*pi/10))
   strips.poly(glass,[f(j,x-l/2),f(j,x+l/2),f(j+1,x+l/2),f(j+1,x-l/2)])
   for i in range(round(l/5)+1):
    u=x-l/2+l*i/round(l/5);strips.bar(edge,f(j,u),f(j+1,u),.12)
+ for s in (-1,1):
+  u=x+s*l/2;pts=[f(j,u) for j in range(11)]
+  strips.poly(glass,pts if s>0 else list(reversed(pts)))
+# West Court 4 centered 2-bay divided ridge skylight over (-381..-371, -1..9)
+cx4,cy4,h4=-376.0,4.0,25.65
+ring(strips,frame,cx4,cy4,h4+.30,10.5,10.5,.60,.30)
+strips.bar(edge,(cx4-5.1,cy4,h4+2.1),(cx4+5.1,cy4,h4+2.1),.22,.24)
+for sx in (-5.0,0.0,5.0):
+ for sy in (-5.0,5.0):
+  strips.bar(edge,(cx4+sx,cy4+sy,h4+.55),(cx4+sx,cy4,h4+2.1),.18,.20)
+for x0,x1 in [(cx4-5.0,cx4),(cx4,cx4+5.0)]:
+ strips.poly(glass,[(x0,cy4-5.0,h4+.55),(x1,cy4-5.0,h4+.55),(x1,cy4,h4+2.1),(x0,cy4,h4+2.1)])
+ strips.poly(glass,[(x1,cy4+5.0,h4+.55),(x0,cy4+5.0,h4+.55),(x0,cy4,h4+2.1),(x1,cy4,h4+2.1)])
+for s in (-1,1):
+ ux=cx4+s*5.0
+ strips.poly(glass,[(ux,cy4-5.0,h4+.55),(ux,cy4+5.0,h4+.55),(ux,cy4,h4+2.1)][::s])
 strips.emit()
 
 
@@ -422,7 +453,7 @@ for x in range(-360,385,46):
  for y in [-126,-68,69,122,192,225]:
   if random.random()<.28:continue
   u=x+random.uniform(-11,11);v=y+random.uniform(-9,9)
-  if (abs(u)<54 and v<175) or (-271<u<-171 and v<-81) or (218<u<327 and v<-54):continue
+  if (abs(u)<54 and v<175) or (-271<u<-171 and v<-81) or (218<u<327 and v<-54) or (-178<u<-144 and -122<v<-42) or (104<u<166 and -24<v<36):continue
   z=21.8 if u>160 and v>39 else 20
   if random.random()<.68:hvac(u,v,z,random.uniform(.65,1.48))
   else:

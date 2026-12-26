@@ -57,6 +57,20 @@ export const VIEWPOINTS: Viewpoint[] = [
     lookAt: [110.0, 4.2, 0.3],
   },
   {
+    id: 'west-clerestory',
+    label: 'West Clerestory',
+    subtitle: 'West Court 2 • 20.25 ft Clerestory Hall & Pendant Lattice',
+    position: [-21.95, 1.72, -4.57],
+    lookAt: [-45.11, 3.72, -4.57],
+  },
+  {
+    id: 'east-skylights',
+    label: 'East Skylights',
+    subtitle: 'East Court 6 • 16.25 ft Twin Strip Skylights & Stepped Bulkheads',
+    position: [48.16, 1.72, -1.52],
+    lookAt: [34.14, 3.60, -3.96],
+  },
+  {
     id: 'south-plaza',
     label: 'Palais Royal',
     subtitle: 'Southwest Plaza • Facing Hempstead Rd',

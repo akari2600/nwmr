@@ -590,8 +590,8 @@ def dropped(c,n,x0,x1,y0,y1,h,pairs):
    o.box(plaster2,x,y,h-.032,1.91,1.91,.07)
    for i in range(5):ring(o,grout,x,y,h-.076,1.7-.27*i,1.7-.27*i,.036,.034)
  o.emit()
-dropped(mall,'Eastern gallery • acoustic panels',38.4,178,-17,46,10.37,[(x,y) for x in range(41,175,6) for y in (3.4,11,19,27)])
-dropped(mall,'Western gallery • acoustic panels',-161,-38.38,-17,48,10.41,[(x,y) for x in range(-153,-38,7) for y in (-10,-2,6,21,29,37)])
+dropped(mall,'Eastern gallery • acoustic panels',38.4,110.0,-17,46,10.37,[(x,y) for x in range(41,108,6) for y in (3.4,11,19,27)])
+dropped(mall,'Western gallery • acoustic panels',-80.0,-38.38,-17,48,10.41,[(x,y) for x in range(-77,-38,7) for y in (-10,-2,6,21,29,37)])
 dropped(north,'Food stalls • soffit and recessed fixtures',-40,40,54.25,145,10.36,[(x,y) for y in range(58,140,7) for x in (-17,-7,6,18)])
 # Directional fascia above the east & west galleries
 for s in [-1,1]:
@@ -1069,7 +1069,7 @@ for s in [-1,1]:
   o.box(white,x,y,5.21,.68,.57,10.42)
   o.box(shadow,x,y,.31,.73,.62,.62)
   o.box(brass,x,y,9.71,.72,.63,.17)
- for i in range(5):
+ for i in range(4 if s<0 else 5):
   xx=51.4+i*19.95
   o.box(iron,xx,y-s*.04,9.67,17.8,.39,1.01)
   o.box(brass,xx,y-s*.23,9.12,17.82,.09,.062)
