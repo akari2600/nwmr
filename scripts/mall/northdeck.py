@@ -13,7 +13,7 @@ def trim_packages():
   small=abs(a-6)<.001 and abs(d-6)<.001
   assert small or abs(a/d-11/8)<.01,(i,x,y,a,d,h)
   j=i+(72 if small else 328)
-  if abs(x)<83 and y>55:ids.update(range(i,j))
+  if (abs(x)<83 and y>55) or (-166<x<-74 and -34<y<58) or (-176<x<-146 and -118<y<-44) or (105<x<165 and -22<y<34):ids.update(range(i,j))
   elif abs(x)<160 and y>55:
    for h0 in range(i,j):v[h0].co.z-=4
   i=j

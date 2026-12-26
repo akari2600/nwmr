@@ -174,27 +174,98 @@ o.box(black,-9.97,60.875,.27,.46,4.07,.54)
 o.box(tilem,-9.693,.178,5.24,.57,.42,10.48)
 o.emit(.018)
 def lid(k):
- length=163.75 if k=='B' else 145.69
- o=part(k,'Suspended ceiling and grille runs')
- z=10.33
- o.rect(cream,-10.55,10.55,-.038,length,z,z+.29)
- for Y in np.arange(0,length,4):
-  o.box(offwhite,0,Y,z-.018,20.67,.029,.036)
- for X in np.arange(-10.,10.1,2):
-  o.box(offwhite,X,length/2,z-.014,.03,length,.03)
- for j,y in enumerate(np.arange(2.51,length,6.25)):
-  for x in [-5.21,5.21]:
-   down(o,x,y,z,.289,halogen)
-  if j%3==1:
-   for X in [-8.4,0,8.4]:
-    o.box(metal,X,y-.5,z-.038,1.477,1.54,.052)
-    for i in range(6):ring(o,pale,X,y-.5,z-.082,1.411-.188*i,1.457-.19*i,.026,.051)
-  if j%3==2:
-   tube(o,chrome,(1.17,y,z-.176),(1.17,y,z),.035)
-   tube(o,darkmetal,(1.17,y,z-.199),(1.17,y,z-.154),.075)
-  if j%2==0 or j==1:
-   strength=(595 if y<12 else 393 if y<53 else 249)*(1.0 if k=='B' else .51)
-   light(fills[k],k+'   /   downlights',(0,y,z-.112),strength,13.34,(1,.815,.602),(0,y,0),4.66,parent=roots[k])
+ rose=mat('Passage   /   warm rose bulkhead','ddd0c6',.04,.64)
+ def acoustic_zone(o,x0,x1,y0,y1,z,step=2.0):
+  o.rect(cream,x0,x1,y0,y1,z,z+.29)
+  for Y in np.arange(y0,y1,step):
+   o.box(offwhite,(x0+x1)/2,Y,z-.015,x1-x0-.1,.028,.03)
+  for X in np.arange(x0+.5,x1-.1,step):
+   o.box(offwhite,X,(y0+y1)/2,z-.014,.028,y1-y0,.028)
+ def fixtures(o,y0,y1,z,pitch=6.5,dx=5.0,diffusers=True,mul=1.0):
+  for j,y in enumerate(np.arange(y0+3.0,y1-1.5,pitch)):
+   for x in (-dx,dx):
+    down(o,x,y,z,.289,halogen)
+   if diffusers and j%3==1:
+    o.box(metal,0,y-.4,z-.038,1.55,1.55,.052)
+    for i in range(6):ring(o,pale,0,y-.4,z-.082,1.45-.19*i,1.45-.19*i,.026,.05)
+   if j%3==2:
+    tube(o,chrome,(1.17,y,z-.176),(1.17,y,z),.035)
+    tube(o,darkmetal,(1.17,y,z-.199),(1.17,y,z-.154),.075)
+   if j%2==0 or j==1:
+    strength=(520 if y<14 else 350 if y<55 else 240)*mul
+    light(fills[k],k+'   /   downlights',(0,y,z-.14),strength,13.0,(1,.815,.602),(0,y,0),4.6,parent=roots[k])
+ o=part(k,'Stepped ceiling, upper bulkheads and lighting')
+ if k=='C':
+  # Entrance C (Court No. 3): 11.00 ft smooth south -> 17.00 ft smooth high hall + east sloped skylight -> 10.41 ft north junction
+  yS,yN,yEnd=49.05,110.42,145.69
+  xL,xR=-10.2,10.2
+  # South corridor (smooth painted plaster, clearing 10.825 ft Entrance C glass)
+  o.rect(cream,xL,xR,-.04,yS,11.00,11.30)
+  o.rect(cream,xL,-9.75,-.04,yS,10.30,11.05)
+  o.rect(cream,9.75,xR,-.04,yS,10.30,11.05)
+  fixtures(o,0,yS,11.00,pitch=6.5,dx=5.0,diffusers=True,mul=.55)
+  # High Court No. 3 hall (17.00 ft smooth plaster)
+  o.rect(cream,xL,9.95,yS,yN,17.00,17.34)
+  # West upper wall & tall cream pilasters + north/south stepped bulkheads
+  o.rect(cream,-10.25,-9.75,yS,yN,10.30,17.34)
+  o.rect(cream,xL,9.95,yS-.35,yS+.15,11.00,17.34)
+  o.rect(cream,xL,9.95,yN-.15,yN+.35,10.41,17.34)
+  o.box(pale,0,yS,11.06,19.8,.42,.14)
+  o.box(pale,0,yN,10.47,19.8,.42,.14)
+  for py in np.arange(yS+5.0,yN-3.0,15.0):
+   o.box(cream,-9.55,py,8.5,.46,.95,17.0)
+   o.box(black,-9.55,py,.28,.50,1.00,.56)
+   o.box(cream,9.55,py,5.5,.46,.95,11.0)
+   o.box(black,9.55,py,.28,.50,1.00,.56)
+  fixtures(o,yS+1.5,yN-1.5,17.00,pitch=8.5,dx=4.8,diffusers=True,mul=.48)
+  # East-side sloped lean-to clerestory skylight: (x=9.75, z=17.00) -> (x=16.875, z=11.00)
+  sy0,sy1=yS+0.45,yN-0.45
+  sx0,sx1=9.75,16.875
+  sz0,sz1=17.00,11.00
+  # Low shelf sealing above Unit 506 / Utility-512
+  o.rect(cream,sx0,sx1+.4,sy0-.4,sy1+.4,10.35,sz1)
+  o.box(darkmetal,sx0,(sy0+sy1)/2,sz0-.08,.24,sy1-sy0,.24)
+  o.box(darkmetal,sx1,(sy0+sy1)/2,sz1+.08,.28,sy1-sy0,.24)
+  # Triangular cream cheek walls closing north and south ends of the lean-to skylight
+  for sy,dy in [(sy0,-.32),(sy1,.32)]:
+   o.prism(cream,[(sx0,sy,sz1),(sx1,sy,sz1),(sx0,sy,sz0)],(0,dy,0))
+  # Sloped glazing panels, dark diagonal rafters, and horizontal mid-purlin
+  nb=15
+  for i in range(nb):
+   ya=sy0+(sy1-sy0)*i/nb;yb=sy0+(sy1-sy0)*(i+1)/nb
+   o.poly(glass,[(sx0,ya,sz0),(sx1,ya,sz1),(sx1,yb,sz1),(sx0,yb,sz0)])
+   o.bar(darkmetal,(sx0,ya,sz0),(sx1,ya,sz1),.16,.24,(0,1,0))
+  o.bar(darkmetal,(sx0,sy1,sz0),(sx1,sy1,sz1),.18,.26,(0,1,0))
+  mx,mz=(sx0+sx1)/2,(sz0+sz1)/2
+  o.box(darkmetal,mx,(sy0+sy1)/2,mz,.14,sy1-sy0,.18)
+  # Soft sky fill through east sloped clerestory
+  for py in (65,85,100):
+   light(fills[k],'C   /   clerestory skylight',(12.2,py,14.2),420,16,(.80,.90,1),(0,py,2.0),6,parent=roots[k])
+  # North junction transition (2x2 acoustic tile matching West C junction at 10.41 ft)
+  acoustic_zone(o,xL,xR,yN,yEnd,10.41,step=2.0)
+  fixtures(o,yN,yEnd,10.41,pitch=7.0,dx=5.0,diffusers=True,mul=.45)
+ else:
+  # Entrance B: 10.70 ft 2x2 south -> 14.00 ft smooth raised middle bay -> 10.35 ft 2x2 north
+  yS,yN,yEnd=64.50,113.25,163.75
+  xL,xR=-10.65,10.15
+  # South bay (2x2 acoustic tile, cleanly clearing 10.624 ft Entrance B glass)
+  acoustic_zone(o,xL,xR,-.04,yS,10.70,step=2.0)
+  o.rect(cream,xL,-10.15,-.04,yS,10.30,10.74)
+  o.rect(cream,9.65,xR,-.04,yS,10.30,10.74)
+  fixtures(o,0,yS,10.70,pitch=6.5,dx=5.2,diffusers=True,mul=1.0)
+  # Middle raised bay (14.00 ft smooth painted plaster with warm rose/cream upper fascia walls)
+  o.rect(cream,xL,xR,yS,yN,14.00,14.32)
+  o.rect(rose,-10.65,-10.35,yS,yN,10.30,14.32)
+  o.rect(rose,9.72,10.15,yS,yN,10.30,14.32)
+  o.rect(rose,xL,xR,yS-.30,yS+.15,10.70,14.32)
+  o.rect(chalk,xL,xR,yN-.20,yN+.35,10.35,14.32)
+  # Crisp white transverse drywall drop fascia on the north step (Photo 015, 091, 151)
+  o.box(chalk,-.25,yN,10.50,20.5,.75,.34)
+  o.box(pale,-.25,yS,10.76,20.5,.38,.14)
+  fixtures(o,yS+1.5,yN-1.5,14.00,pitch=7.5,dx=5.2,diffusers=True,mul=.85)
+  # North bay (2x2 acoustic tile matching East Gallery 10.37 ft)
+  acoustic_zone(o,xL,xR,yN,yEnd,10.35,step=2.0)
+  fixtures(o,yN+1.5,yEnd,10.35,pitch=6.8,dx=5.2,diffusers=True,mul=.80)
  o.emit()
  for x in (-9.39,9.39):
   for y in ([51.1,98.5,137.] if k=='C' else [49.5,89.,127.,149.]):

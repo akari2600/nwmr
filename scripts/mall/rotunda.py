@@ -45,25 +45,54 @@ for j in range(14):
  tube(o,brass,(x,y,z),(x,y,z-.19),.04,8)
  tube(o,iron,(x,y,z-.17),(x,y,z-.22),.09,8)
 o.emit()
-# Ceiling planes at the approach and from the north dining room to the exterior vestibule.
-def runlid(x,y0,y1,w,z,n,skip=False):
+# Ceiling planes at the approach (11.00 ft recessed 2x2 tray) and Entrance A (11.90 ft smooth plaster tray).
+def stepped_lid(y0,y1,w,z_side,z_mid,n,acoustic_mid=True,south_cap=0.0):
  o=Mesh(north,n)
- o.rect(cream,x-w/2,x+w/2,y0,y1,z,z+.32)
- for Y in np.arange(y0+1.66,y1-1,2):
-  o.box(trim,x,Y,z-.009,w,.026,.019)
- for X in np.arange(x-w/2+2,x+w/2-.1,2.):
-  o.box(trim,X,(y0+y1)/2,z-.008,.027,y1-y0,.019)
- for j,Y in enumerate(np.arange(y0+3.5,y1-1,7.65)):
-  for X in (x-4.1,x+4.1):
-   down(o,X,Y,z,.28)
+ xL,xR=-6.6,7.6
+ xl,xr=.5-w/2,.5+w/2
+ y_start=y0+south_cap
+ # Outer storefront soffit margins
+ for a,d in [(xl,xL),(xR,xr)]:
+  o.rect(cream,a,d,y0,y1,z_side,z_side+.32)
+  if acoustic_mid:
+   for Y in np.arange(y0+1.66,y1-1,2):o.box(trim,(a+d)/2,Y,z_side-.009,d-a,.026,.019)
+   for X in np.arange(a+2,d-.1,2.):o.box(trim,X,(y0+y1)/2,z_side-.008,.027,y1-y0,.019)
+ if south_cap>0.01:
+  o.rect(cream,xL,xR,y0,y_start,z_side,z_side+.32)
+  o.rect(cream,xL,xR,y_start-.18,y_start+.08,z_side,z_mid+.32)
+ # Central recessed ceiling tray
+ o.rect(cream,xL,xR,y_start,y1,z_mid,z_mid+.32)
+ for xs in (xL,xR):
+  o.rect(cream,xs-.16,xs+.16,y_start,y1,z_side,z_mid+.32)
+  o.box(pale,xs,(y_start+y1)/2,z_side+.05,.24,y1-y_start,.12)
+ if acoustic_mid:
+  for Y in np.arange(y_start+1.66,y1-1,2):o.box(trim,.5,Y,z_mid-.009,xR-xL,.026,.019)
+  for X in np.arange(xL+1.1,xR-.1,2.):o.box(trim,X,(y_start+y1)/2,z_mid-.008,.027,y1-y_start,.019)
+ # Continuous perimeter warm mini-bulb chase along stepped tray edges
+ zb=z_side+.06 if acoustic_mid else z_mid-.12
+ for xb in (xL+.14,xR-.14):
+  o.box(brass,xb,(y_start+y1)/2,zb+.05,.12,y1-y_start,.08)
+  for Y in np.arange(y_start+.35,y1-.2,.55):
+   tube(o,brass,(xb,Y,zb+.02),(xb,Y,zb-.03),.048,8)
+   tube(o,halogen,(xb,Y,zb-.025),(xb,Y,zb-.095),.055,10)
+ if south_cap>0.01:
+  yb=y_start+.14
+  o.box(brass,.5,yb,zb+.05,xR-xL-.2,.12,.08)
+  for X in np.arange(xL+.45,xR-.35,.55):
+   tube(o,brass,(X,yb,zb+.02),(X,yb,zb-.03),.048,8)
+   tube(o,halogen,(X,yb,zb-.025),(X,yb,zb-.095),.055,10)
+ # Recessed downlights, centered HVAC diffusers, and soft area pools
+ for j,Y in enumerate(np.arange(y_start+3.5,y1-1,7.65)):
+  for X in (-3.6,4.6):
+   down(o,X,Y,z_mid,.28)
   if j%2==0:
-   light(hlight,'Approach   /   paired cans',(x,Y,z-.15),283,9,(1,.78,.57),(x,Y,0),3.4)
+   light(hlight,'Approach   /   paired cans',(.5,Y,z_mid-.15),283,9,(1,.78,.57),(.5,Y,0),3.4)
   if j%3==1:
-   o.box(slate,x,Y,z-.031,1.57,1.62,.069)
-   for i in range(9):o.box(metal,x-.66+i*.166,Y,z-.081,.051,1.46,.048)
+   o.box(slate,.5,Y,z_mid-.031,1.57,1.62,.069)
+   for i in range(9):o.box(metal,.5-.66+i*.166,Y,z_mid-.081,.051,1.46,.048)
  o.emit()
-runlid(.5,54.25,99.875,80,10.36,'Food stalls   /   approach ceiling')
-runlid(.5,139.25,233.67,48,10.46,'Gallery to A   /   end soffit')
+stepped_lid(54.25,99.75,80,10.36,11.00,'Food stalls   /   approach ceiling',acoustic_mid=True,south_cap=0.95)
+stepped_lid(139.42,233.67,48,10.46,11.90,'Gallery to A   /   end soffit',acoustic_mid=False,south_cap=0.0)
 # The two end bays are 20 ft wide on the leasing drawing. Preserve sight all the
 # way through the center rather than closing the chamber with a backdrop.
 def checkers(e,x,y,z,count,step,tone,style=0):
@@ -83,16 +112,26 @@ def pilaster(o,x):
  for z,h,w,m in [(.28,.56,1.1,iron),(2.96,.36,1.117,border),(8.31,.31,1.14,border),(10.12,.32,1.2,pale)]:
   o.box(m,x,0,z,w,1.06,h)
 module('stalls')
-# Lintel at each end with open soffit below. The return bands and pencil tiles
-# retain the irregular spacing of the traced east and west units.
-for y,ang,w in [(139.375,0,20.375),(99.78,180,19.75)]:
+# Lintel at each end with open soffit below. Central tray clears 11.90 ft at A and 11.00 ft at stage.
+for y,ang,w,z_mid,z_side in [(139.375,0,20.375,11.90,10.46),(99.78,180,19.75,11.00,10.36)]:
  g=group(arcade,'Open end to '+('A' if ang==0 else 'stage'),(.46,y,0),ang)
  o=Mesh(arcade,'High return   /   north-south threshold',g)
- o.box(cream,0,.34,13.32,w,.97,6.14)
- o.box(pale,0,0,10.59,w,.42,.34)
+ o.rect(cream,-7.1,7.1,-.15,.03,z_mid,16.39)
+ o.rect(cream,-7.1,7.1,.03,.82,z_mid+.34,16.39)
+ o.rect(pale,-7.1,7.1,-.22,-.15,z_mid,z_mid+.24)
+ for s in (-1,1):
+  a,d=sorted([s*7.1,s*w/2])
+  o.rect(cream,a,d,-.15,.03,z_side,16.39)
+  o.rect(cream,a,d,.03,.82,z_side+.34,16.39)
+  o.rect(pale,a,d,-.22,-.15,z_side,z_side+.24)
  o.box(trim,0,0,15.37,w,.28,.113)
- for i in range(12):
-  for side in [-1,1]:o.box(maroon if i%2 else tilem,side*w*.353,-.17,10.65+i*.442,.18,.067,.19)
+ # Vertical warm mini-bulb chases climbing up the Rotunda bulkhead to the 16.00 ft cornice.
+ for side in (-1,1):
+  xb=side*7.02
+  o.box(brass,xb,-.18,(z_mid+16.05)/2,.14,.10,16.05-z_mid)
+  for zb in np.arange(z_mid+.15,16.02,.52):
+   tube(o,brass,(xb,-.19,zb),(xb,-.24,zb),.048,8)
+   tube(o,halogen,(xb,-.23,zb),(xb,-.30,zb),.055,10)
  if ang==180:
   for x in [-14.9,14.9]:
    o.box(cream,x,.13,13.22,10,.81,6.42)
@@ -102,8 +141,7 @@ for y,ang,w in [(139.375,0,20.375),(99.78,180,19.75)]:
    o.box(cream,x,.37,2.98,9.2,.58,3.1)
    for h in [.31,4.28,9.66]:o.box(nickel,x,.022,h,9.54,.23,.18)
  else:
-  o.box(soft,0,-.26,10.76,7.7,.33,.23)
-  light(hlight,'Header   /   wash',(.5,138.64,10.6),94,6,(1,.84,.56),(.5,138.93,13.6),.7)
+  light(hlight,'Header   /   wash',(.5,138.64,12.1),94,6,(1,.84,.56),(.5,138.93,14.5),.7)
  o.emit()
 # Side stall at the main entrance to the court. Low glass, sloped lid,
 # stainless edge and red paneling are visible in the later pan.
