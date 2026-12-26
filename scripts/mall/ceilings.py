@@ -407,26 +407,33 @@ def build_concourse_ceilings():
   light(l, 'Arcade   /   reflected light', (x, -1, 9.08), 274, 14, (.95, .89, .82), (x, -1, 18), 7.5)
   light(l, 'Arcade   /   downlight', (x, -1, 15.03), 170, 16, (.84, .9, 1), (x, -1, 0), 9)
 
- # Iconic round white Roman-numeral Macy's Arcade Clock on west arched gable (X = 242.1, Y = -1.0, Z = 23.5, facing East)
- cx_ck, cy_ck, cz_ck = 242.16, -1.0, 23.5
- tube(arc, pale, (cx_ck - .14, cy_ck, cz_ck), (cx_ck + .02, cy_ck, cz_ck), 3.45, 48)
- tube(arc, darkmetal, (cx_ck, cy_ck, cz_ck), (cx_ck + .18, cy_ck, cz_ck), 3.05, 48)
- tube(arc, clock_face, (cx_ck + .08, cy_ck, cz_ck), (cx_ck + .21, cy_ck, cz_ck), 2.84, 48)
- tube(arc, darkmetal, (cx_ck + .20, cy_ck, cz_ck), (cx_ck + .26, cy_ck, cz_ck), 2.38, 48)
- tube(arc, clock_face, (cx_ck + .22, cy_ck, cz_ck), (cx_ck + .27, cy_ck, cz_ck), 2.30, 48)
+ # Seamless smooth cream west gable lining (Z = 10.37 to arch crown) matching the interior wall finish
+ g_pts = [(242.28, -8.0, 10.37), (242.28, 6.0, 10.37)] + [
+  (242.28, -1.0 + 7.0 * cos(i * pi / 24), 25.20 + 7.0 * sin(i * pi / 24)) for i in range(25)
+ ]
+ arc.prism(cream, g_pts, (-.16, 0, 0))
+ arc.box(pale, 242.24, -1.0, 10.45, .28, 14.2, .18)
+
+ # Iconic round white Roman-numeral Macy's Arcade Clock centered at the exact semicircle origin (Y = -1.0, Z = 25.20 ft)
+ cx_ck, cy_ck, cz_ck = 242.30, -1.0, 25.20
+ tube(arc, pale, (cx_ck - .04, cy_ck, cz_ck), (cx_ck + .06, cy_ck, cz_ck), 3.25, 48)
+ tube(arc, darkmetal, (cx_ck + .04, cy_ck, cz_ck), (cx_ck + .18, cy_ck, cz_ck), 2.82, 48)
+ tube(arc, clock_face, (cx_ck + .10, cy_ck, cz_ck), (cx_ck + .21, cy_ck, cz_ck), 2.64, 48)
+ tube(arc, darkmetal, (cx_ck + .20, cy_ck, cz_ck), (cx_ck + .25, cy_ck, cz_ck), 2.20, 48)
+ tube(arc, clock_face, (cx_ck + .22, cy_ck, cz_ck), (cx_ck + .26, cy_ck, cz_ck), 2.13, 48)
  for h in range(12):
   ang = h * pi / 6
-  r_in = 2.36 if h % 3 == 0 else 2.44
-  r_out = 2.75
-  p0 = (cx_ck + .26, cy_ck + r_in * sin(ang), cz_ck + r_in * cos(ang))
-  p1 = (cx_ck + .26, cy_ck + r_out * sin(ang), cz_ck + r_out * cos(ang))
-  arc.bar(iron, p0, p1, .16 if h % 3 == 0 else .095, .06, (1, 0, 0))
- # Clock hands (approx. 2:20 as photographed in Photo 090) + center boss
- tube(arc, iron, (cx_ck + .24, cy_ck, cz_ck), (cx_ck + .38, cy_ck, cz_ck), .16, 16)
- for ang_deg, length, wid in [(70, 1.55, .14), (120, 2.22, .10)]:
+  r_in = 2.19 if h % 3 == 0 else 2.26
+  r_out = 2.55
+  p0 = (cx_ck + .25, cy_ck + r_in * sin(ang), cz_ck + r_in * cos(ang))
+  p1 = (cx_ck + .25, cy_ck + r_out * sin(ang), cz_ck + r_out * cos(ang))
+  arc.bar(iron, p0, p1, .15 if h % 3 == 0 else .09, .05, (1, 0, 0))
+ # Clock hands (approx. 2:20) + center boss
+ tube(arc, iron, (cx_ck + .24, cy_ck, cz_ck), (cx_ck + .36, cy_ck, cz_ck), .15, 16)
+ for ang_deg, length, wid in [(70, 1.44, .13), (120, 2.06, .095)]:
   a = rad(ang_deg)
-  arc.bar(iron, (cx_ck + .31, cy_ck - .32 * sin(a), cz_ck - .32 * cos(a)), (cx_ck + .31, cy_ck + length * sin(a), cz_ck + length * cos(a)), wid, .05, (1, 0, 0))
- arc.emit(.015)['Basis'] = 'Photos 005/087/090 Macy’s Arcade column sconces, upper fascia grilles & west gable clock.'
+  arc.bar(iron, (cx_ck + .30, cy_ck - .30 * sin(a), cz_ck - .30 * cos(a)), (cx_ck + .30, cy_ck + length * sin(a), cz_ck + length * cos(a)), wid, .045, (1, 0, 0))
+ arc.emit(.015)['Basis'] = 'Photos 005/087/090 Macy’s Arcade column sconces, upper fascia grilles & west gable clock centered at vault curvature origin (Z=25.20 ft).'
 
 
 build_concourse_ceilings()
